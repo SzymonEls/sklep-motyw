@@ -322,6 +322,17 @@ ul.is-style-checklist li::before {
 	}
 }
 
+/* Checkout header: plain bar that scrolls away with the page. Sticky, it was
+   transparent and the form and order summary slid underneath it. */
+.wp-site-blocks > header.wp-block-template-part:has(> .witryna-checkout-header) {
+	position: relative;
+	top: auto;
+}
+
+.witryna-checkout-header {
+	background-color: var(--wp--preset--color--base);
+}
+
 /* Announcement bar. */
 .witryna-topbar {
 	letter-spacing: 0.02em;

@@ -1044,6 +1044,19 @@ input.wc-block-product-filter-checkbox-list__input:hover {
 	padding-right: 0;
 }
 
+/* WooCommerce sizes the columns 65% + 35%; with the gap above they no longer
+   fit and the summary dropped under the form. The form takes what is left. */
+.wc-block-components-sidebar-layout:is(.is-large, .is-medium) .wc-block-components-main {
+	flex: 1 1 0;
+	min-width: 0;
+	width: auto;
+}
+
+.wc-block-components-sidebar-layout:is(.is-large, .is-medium) .wc-block-components-sidebar {
+	flex: 0 0 auto;
+	padding-left: 0;
+}
+
 .wc-block-cart .wc-block-cart__totals-title,
 .wc-block-cart-items__header {
 	color: var(--wp--preset--color--muted);
@@ -1100,6 +1113,30 @@ input.wc-block-product-filter-checkbox-list__input:hover {
 	color: var(--witryna-error) !important;
 }
 
+/* Delivery / pickup switch: same radii and outline as the option lists. */
+.wc-block-checkout__shipping-method .wc-block-checkout__shipping-method-container {
+	background-color: var(--wp--preset--color--surface);
+	border-radius: var(--wp--preset--border-radius--medium);
+}
+
+.wc-block-checkout__shipping-method-option {
+	border: 0 !important;
+	border-radius: calc(var(--wp--preset--border-radius--medium) - 2px) !important;
+	color: var(--wp--preset--color--muted);
+	font-weight: 500;
+}
+
+.wc-block-checkout__shipping-method-option.wc-block-checkout__shipping-method-option--selected {
+	background: var(--wp--preset--color--base) !important;
+	box-shadow: 0 0 0 1.5px var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* The checkout header is not sticky, so the sticky summary only clears the admin bar. */
+.wc-block-checkout__sidebar.is-sticky {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--wp--preset--spacing--40));
+}
+
 /* Sidebar cards (cart totals, checkout order summary). */
 .wc-block-cart .wc-block-cart__sidebar,
 .wc-block-checkout__sidebar .wp-block-woocommerce-checkout-order-summary-block,
@@ -1115,6 +1152,19 @@ input.wc-block-product-filter-checkbox-list__input:hover {
 .wc-block-checkout__sidebar .wp-block-woocommerce-checkout-order-summary-block {
 	background-color: var(--wp--preset--color--surface);
 	border: 0;
+}
+
+/* Summary title sat glued to the card's top-left corner. */
+.wc-block-checkout__sidebar .wc-block-components-checkout-order-summary__title {
+	margin: 0;
+	padding: 1.25rem 16px 0.25rem;
+}
+
+.wc-block-checkout__sidebar .wc-block-components-checkout-order-summary__title-text {
+	font-family: var(--wp--custom--font--heading);
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: var(--wp--custom--font--heading-weight);
+	margin: 0;
 }
 
 .wc-block-components-totals-wrapper {
@@ -1188,7 +1238,23 @@ input.wc-block-product-filter-checkbox-list__input:hover {
 	border-radius: var(--wp--preset--border-radius--medium);
 }
 
-.wc-block-components-radio-control--highlight-checked::after,
+/* Outer frame of the option group: thin and light, like the separators.
+   Only the chosen option gets the dark outline, so frames never double up. */
+.wc-block-components-radio-control--highlight-checked::after {
+	border-color: var(--wp--preset--color--line) !important;
+	border-radius: var(--wp--preset--border-radius--medium);
+}
+
+.wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control__option::after,
+.wc-block-components-radio-control--highlight-checked div.wc-block-components-radio-control-accordion-option::after {
+	background: var(--wp--preset--color--line);
+}
+
+/* Inside a highlighted accordion option the label must not draw a second outline. */
+.wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option--checked-option-highlighted label.wc-block-components-radio-control__option {
+	box-shadow: none !important;
+}
+
 .wc-block-components-radio-control--highlight-checked .wc-block-components-radio-control-accordion-option--checked-option-highlighted,
 .wc-block-components-radio-control--highlight-checked label.wc-block-components-radio-control__option--checked-option-highlighted {
 	border-radius: var(--wp--preset--border-radius--medium);
