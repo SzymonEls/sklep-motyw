@@ -1040,6 +1040,11 @@ input.wc-block-product-filter-checkbox-list__input:hover {
 	gap: var(--wp--preset--spacing--40);
 }
 
+/* The page already has top padding; WooCommerce's own 24px left a gap under the header. */
+.witryna-checkout .wp-block-woocommerce-checkout {
+	padding-top: 0;
+}
+
 .wc-block-components-sidebar-layout .wc-block-components-main {
 	padding-right: 0;
 }

@@ -120,8 +120,12 @@ T = {
 
     # Checkout header.
     ('Pattern title', 'Checkout header'): 'Nagłówek kasy',
-    ('Pattern description', 'Distraction-free header for the checkout with a link back to the cart.'): 'Nagłówek kasy bez rozpraszaczy, z linkiem powrotnym do koszyka.',
+    ('Pattern description', 'Distraction-free header for the checkout with the order steps and a link back to the cart.'): 'Nagłówek kasy bez rozpraszaczy, z krokami zamówienia i linkiem do koszyka.',
     'Secure checkout': 'Bezpieczne zakupy',
+    'Checkout steps': 'Kroki zamówienia',
+    'Cart': 'Koszyk',
+    'Shipping & payment': 'Dostawa i płatność',
+    'Confirmation': 'Potwierdzenie',
 
     # FAQ.
     ('Pattern title', 'Frequently asked questions'): 'Najczęściej zadawane pytania',

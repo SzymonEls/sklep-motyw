@@ -333,6 +333,62 @@ ul.is-style-checklist li::before {
 	background-color: var(--wp--preset--color--base);
 }
 
+/* Order steps in the checkout header: Cart › Shipping & payment › Confirmation. */
+.witryna-checkout-steps ol {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: var(--wp--preset--font-size--small);
+	gap: 0.25rem 0.6rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.witryna-checkout-steps li {
+	align-items: center;
+	color: var(--wp--preset--color--muted);
+	display: inline-flex;
+	gap: 0.6rem;
+	white-space: nowrap;
+}
+
+.witryna-checkout-steps li + li::before {
+	content: "›";
+	opacity: 0.6;
+}
+
+.witryna-checkout-steps a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.witryna-checkout-steps a:hover {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: underline;
+}
+
+.witryna-checkout-steps .is-current {
+	color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+}
+
+/* On phones the steps move to their own row under the logo and cart. */
+@media (max-width: 781px) {
+	.witryna-checkout-header > .alignwide {
+		flex-wrap: wrap !important;
+	}
+
+	.witryna-checkout-steps {
+		order: 3;
+		width: 100%;
+	}
+
+	.witryna-checkout-header .has-small-font-size > p {
+		display: none;
+	}
+}
+
 /* Announcement bar. */
 .witryna-topbar {
 	letter-spacing: 0.02em;

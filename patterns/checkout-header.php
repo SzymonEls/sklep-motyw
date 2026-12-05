@@ -5,7 +5,7 @@
  * Categories: header
  * Block Types: core/template-part/header
  * Inserter: no
- * Description: Distraction-free header for the checkout with a link back to the cart.
+ * Description: Distraction-free header for the checkout with the order steps and a link back to the cart.
  *
  * @package Witryna
  */
@@ -18,6 +18,16 @@
 
 <!-- wp:site-title {"level":0} /--></div>
 <!-- /wp:group -->
+
+<!-- wp:html -->
+<nav class="witryna-checkout-steps" aria-label="<?php esc_attr_e( 'Checkout steps', 'witryna' ); ?>">
+	<ol>
+		<li class="is-done"><a href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) ); ?>"><?php esc_html_e( 'Cart', 'witryna' ); ?></a></li>
+		<li class="is-current" aria-current="step"><?php esc_html_e( 'Shipping & payment', 'witryna' ); ?></li>
+		<li><?php esc_html_e( 'Confirmation', 'witryna' ); ?></li>
+	</ol>
+</nav>
+<!-- /wp:html -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"0.4rem"}},"textColor":"muted","fontSize":"small","layout":{"type":"flex","flexWrap":"nowrap"}} -->

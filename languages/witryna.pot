@@ -1545,10 +1545,26 @@ msgstr ""
 
 #: patterns/checkout-header.php
 msgctxt "Pattern description"
-msgid "Distraction-free header for the checkout with a link back to the cart."
+msgid "Distraction-free header for the checkout with the order steps and a link back to the cart."
+msgstr ""
+
+#: patterns/checkout-header.php:23
+msgid "Checkout steps"
+msgstr ""
+
+#: patterns/checkout-header.php:25
+msgid "Cart"
+msgstr ""
+
+#: patterns/checkout-header.php:26
+msgid "Shipping & payment"
 msgstr ""
 
 #: patterns/checkout-header.php:27
+msgid "Confirmation"
+msgstr ""
+
+#: patterns/checkout-header.php:37
 msgid "Secure checkout"
 msgstr ""
 

@@ -1547,10 +1547,26 @@ msgstr "Nagłówek kasy"
 
 #: patterns/checkout-header.php
 msgctxt "Pattern description"
-msgid "Distraction-free header for the checkout with a link back to the cart."
-msgstr "Nagłówek kasy bez rozpraszaczy, z linkiem powrotnym do koszyka."
+msgid "Distraction-free header for the checkout with the order steps and a link back to the cart."
+msgstr "Nagłówek kasy bez rozpraszaczy, z krokami zamówienia i linkiem do koszyka."
+
+#: patterns/checkout-header.php:23
+msgid "Checkout steps"
+msgstr "Kroki zamówienia"
+
+#: patterns/checkout-header.php:25
+msgid "Cart"
+msgstr "Koszyk"
+
+#: patterns/checkout-header.php:26
+msgid "Shipping & payment"
+msgstr "Dostawa i płatność"
 
 #: patterns/checkout-header.php:27
+msgid "Confirmation"
+msgstr "Potwierdzenie"
+
+#: patterns/checkout-header.php:37
 msgid "Secure checkout"
 msgstr "Bezpieczne zakupy"
 
