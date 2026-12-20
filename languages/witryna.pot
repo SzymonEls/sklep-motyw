@@ -1121,7 +1121,7 @@ msgid "Bezpośrednie odnośniki są ustawione na „Prosty”, więc ten krok ni
 msgstr ""
 
 #. translators: %s: permalink structure, e.g. /%postname%/.
-#: inc/store-setup.php:1717 inc/store-setup.php:2096
+#: inc/store-setup.php:1717 inc/store-setup.php:2103
 msgid "Ustawienia → Bezpośrednie odnośniki"
 msgstr ""
 
@@ -1143,318 +1143,323 @@ msgstr ""
 msgid "Ustawienia → Ogólne"
 msgstr ""
 
-#: inc/store-setup.php:1789
+#. translators: %s: site title.
+#: inc/store-setup.php:1793
+msgid "Poprawna nazwa to „%s”, wielkimi literami."
+msgstr ""
+
+#: inc/store-setup.php:1796
 msgid "Masz już własną nazwę lub opis, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1812
+#: inc/store-setup.php:1819
 msgid "Wpisze adres %s w ustawieniach WooCommerce (e-maile, wysyłka, podatki)."
 msgstr ""
 
-#: inc/store-setup.php:1817
+#: inc/store-setup.php:1824
 msgid "WooCommerce → Ustawienia → Ogólne"
 msgstr ""
 
-#: inc/store-setup.php:1836
+#: inc/store-setup.php:1843
 msgid "Brak adresu."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1839
+#: inc/store-setup.php:1846
 msgid "Zastąpi obecny adres adresem %s (e-maile, wysyłka, podatki)."
 msgstr ""
 
-#: inc/store-setup.php:1840
+#: inc/store-setup.php:1847
 msgid "Adres jest już wpisany, więc ten krok nie jest zaznaczony."
 msgstr ""
 
-#: inc/store-setup.php:1858
+#: inc/store-setup.php:1865
 msgid "opinie"
 msgstr ""
 
-#: inc/store-setup.php:1859
+#: inc/store-setup.php:1866
 msgid "tylko od kupujących"
 msgstr ""
 
-#: inc/store-setup.php:1860
+#: inc/store-setup.php:1867
 msgid "oznaczenie „zweryfikowany właściciel”"
 msgstr ""
 
-#: inc/store-setup.php:1861
+#: inc/store-setup.php:1868
 msgid "oceny w gwiazdkach"
 msgstr ""
 
-#: inc/store-setup.php:1870
+#: inc/store-setup.php:1877
 msgid "tak"
 msgstr ""
 
-#: inc/store-setup.php:1870
+#: inc/store-setup.php:1877
 msgid "nie"
 msgstr ""
 
-#: inc/store-setup.php:1877
+#: inc/store-setup.php:1884
 msgid "Włączy opinie i oceny w gwiazdkach. Opinie wystawią tylko klienci, którzy kupili produkt, z oznaczeniem „zweryfikowany właściciel”. Strona /opinie poinformuje, że opinie są weryfikowane."
 msgstr ""
 
-#: inc/store-setup.php:1884
+#: inc/store-setup.php:1891
 msgid "WooCommerce → Ustawienia → Produkty"
 msgstr ""
 
-#: inc/store-setup.php:1890
+#: inc/store-setup.php:1897
 msgid "Opinie, oceny w gwiazdkach lub oznaczenie są u Ciebie wyłączone, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:1936
+#: inc/store-setup.php:1943
 msgid "Zmieni tytuły stron WooCommerce na: %s."
 msgstr ""
 
-#: inc/store-setup.php:1943
+#: inc/store-setup.php:1950
 msgid "Niektóre tytuły zmieniono już ręcznie, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:1952
+#: inc/store-setup.php:1959
 msgid "Brakuje stron WooCommerce: %s. Utwórz je w WooCommerce → Status → Narzędzia → Utwórz domyślne strony WooCommerce."
 msgstr ""
 
-#: inc/store-setup.php:1955
+#: inc/store-setup.php:1962
 msgid "WooCommerce → Status → Narzędzia"
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:1975
+#: inc/store-setup.php:1982
 msgid "Doda wpisy w kategorii Poradniki: %s."
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:1976
+#: inc/store-setup.php:1983
 msgid "Wpisy wspominają o usługach sklepu: przeglądzie sezonowym w serwisie w Czernicy, pomocy w doborze pilarki i montażu robotów koszących. Sprawdź, czy to zgadza się z ofertą, zanim je zostawisz."
 msgstr ""
 
-#: inc/store-setup.php:1977
+#: inc/store-setup.php:1984
 msgid "Nie ma ich jeszcze."
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:1982
+#: inc/store-setup.php:1989
 msgid "Są już: %s."
 msgstr ""
 
-#: inc/store-setup.php:2004
+#: inc/store-setup.php:2011
 msgid "Przeniesie do kosza wpis „Witaj, świecie!” i stronę „Przykładowa strona”. Można je przywrócić z kosza."
 msgstr ""
 
-#: inc/store-setup.php:2005
+#: inc/store-setup.php:2012
 msgid "Nie ma ich już."
 msgstr ""
 
 #. translators: %s: post title.
-#: inc/store-setup.php:2016
+#: inc/store-setup.php:2023
 msgid "Edytuj „%s”"
 msgstr ""
 
 #. translators: %s: list of titles.
-#: inc/store-setup.php:2020
+#: inc/store-setup.php:2027
 msgid "Są: %s."
 msgstr ""
 
-#: inc/store-setup.php:2063
+#: inc/store-setup.php:2070
 msgid "Produkty, kategorie, płatności (PayU), wysyłka i tryb „Wkrótce dostępny” nie są zmieniane."
 msgstr ""
 
-#: inc/store-setup.php:2074
+#: inc/store-setup.php:2081
 msgid "Sklep jest w trybie „Wkrótce dostępny”: klienci nie widzą stron sklepu. Wyłącz go, gdy wszystko będzie gotowe."
 msgstr ""
 
-#: inc/store-setup.php:2074
+#: inc/store-setup.php:2081
 msgid "Sklep jest w trybie „Wkrótce dostępny”: klienci widzą tylko stronę zapowiedzi. Wyłącz go, gdy wszystko będzie gotowe."
 msgstr ""
 
-#: inc/store-setup.php:2075
+#: inc/store-setup.php:2082
 msgid "Sklep jest widoczny dla wszystkich (tryb „Wkrótce dostępny” jest wyłączony)."
 msgstr ""
 
-#: inc/store-setup.php:2080
+#: inc/store-setup.php:2087
 msgid "WooCommerce → Ustawienia → Widoczność witryny"
 msgstr ""
 
-#: inc/store-setup.php:2089
+#: inc/store-setup.php:2096
 msgid "Bezpośrednie odnośniki są ustawione na „Prosty” (adresy typu ?page_id=12). Wybierz „Nazwa wpisu”, aby adresy wyglądały jak /serwis/."
 msgstr ""
 
 #. translators: %s: permalink structure, e.g. /%postname%/.
-#: inc/store-setup.php:2091
+#: inc/store-setup.php:2098
 msgid "Bezpośrednie odnośniki: %s."
 msgstr ""
 
-#: inc/store-setup.php:2105
+#: inc/store-setup.php:2112
 msgid "Nie wybrano strony z polityką prywatności."
 msgstr ""
 
-#: inc/store-setup.php:2110
+#: inc/store-setup.php:2117
 msgid "Ustawienia → Prywatność"
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2117
+#: inc/store-setup.php:2124
 msgid "Polityka prywatności („%s”) jest szkicem. Uzupełnij ją i opublikuj."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2124
+#: inc/store-setup.php:2131
 msgid "Polityka prywatności („%s”) jest opublikowana."
 msgstr ""
 
-#: inc/store-setup.php:2134
+#: inc/store-setup.php:2141
 msgid "W WooCommerce nie wybrano opublikowanej strony z regulaminem, więc link „Regulamin” w stopce nigdzie nie prowadzi. Wybierz ją, gdy regulamin będzie gotowy."
 msgstr ""
 
-#: inc/store-setup.php:2143 patterns/footer.php:60
+#: inc/store-setup.php:2150 patterns/footer.php:60
 msgid "Dostawa i płatność"
 msgstr ""
 
-#: inc/store-setup.php:2144 patterns/footer.php:62
+#: inc/store-setup.php:2151 patterns/footer.php:62
 msgid "Zwroty i reklamacje"
 msgstr ""
 
 #. translators: 1: page title, 2: address, e.g. /dostawa-i-platnosc/.
-#: inc/store-setup.php:2151
+#: inc/store-setup.php:2158
 msgid "Stopka ma link do strony „%1$s” (%2$s), której nie ma lub która nie jest opublikowana. Utwórz i opublikuj stronę pod tym adresem albo zmień stopkę w Edytorze."
 msgstr ""
 
-#: inc/store-setup.php:2156
+#: inc/store-setup.php:2163
 msgid "Dodaj stronę"
 msgstr ""
 
-#: inc/store-setup.php:2171 inc/store-setup.php:2278
+#: inc/store-setup.php:2178 inc/store-setup.php:2285
 msgid "Ustaw sklep jak w podglądzie"
 msgstr ""
 
-#: inc/store-setup.php:2172 inc/store-setup.php:2481
+#: inc/store-setup.php:2179 inc/store-setup.php:2488
 msgid "Ustaw sklep"
 msgstr ""
 
-#: inc/store-setup.php:2213
+#: inc/store-setup.php:2220
 msgid "Utworzono"
 msgstr ""
 
-#: inc/store-setup.php:2214
+#: inc/store-setup.php:2221
 msgid "Zmieniono"
 msgstr ""
 
-#: inc/store-setup.php:2215
+#: inc/store-setup.php:2222
 msgid "Bez zmian"
 msgstr ""
 
-#: inc/store-setup.php:2216
+#: inc/store-setup.php:2223
 msgid "Błąd"
 msgstr ""
 
-#: inc/store-setup.php:2221
+#: inc/store-setup.php:2228
 msgid "Zakończono, ale nie wszystko się udało:"
 msgstr ""
 
-#: inc/store-setup.php:2221
+#: inc/store-setup.php:2228
 msgid "Gotowe. Oto wynik:"
 msgstr ""
 
-#: inc/store-setup.php:2224
+#: inc/store-setup.php:2231
 msgid "Nic nie było zaznaczone, więc nic się nie zmieniło."
 msgstr ""
 
-#: inc/store-setup.php:2259
+#: inc/store-setup.php:2266
 msgid "Strony"
 msgstr ""
 
-#: inc/store-setup.php:2260
+#: inc/store-setup.php:2267
 msgid "Strona główna i menu"
 msgstr ""
 
-#: inc/store-setup.php:2261
+#: inc/store-setup.php:2268
 msgid "Dane sklepu"
 msgstr ""
 
-#: inc/store-setup.php:2262
+#: inc/store-setup.php:2269
 msgid "Opcjonalnie"
 msgstr ""
 
-#: inc/store-setup.php:2284
+#: inc/store-setup.php:2291
 msgid "To narzędzie uzupełnia sklep o to, co jest w podglądzie motywu: strony, menu, stronę główną i podstawowe dane sklepu. Niczego nie usuwa – przykładowe treści WordPressa przenosi do kosza tylko wtedy, gdy zaznaczysz ten krok. Zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące się od podglądu, więc przed kliknięciem porównaj kolumny „Co się stanie” i „Stan obecny”. Narzędzie możesz uruchomić ponownie: to, co jest gotowe, zostaje bez zmian."
 msgstr ""
 
-#: inc/store-setup.php:2305
+#: inc/store-setup.php:2312
 msgid "Wykonać?"
 msgstr ""
 
-#: inc/store-setup.php:2306
+#: inc/store-setup.php:2313
 msgid "Krok"
 msgstr ""
 
-#: inc/store-setup.php:2307
+#: inc/store-setup.php:2314
 msgid "Co się stanie"
 msgstr ""
 
-#: inc/store-setup.php:2308
+#: inc/store-setup.php:2315
 msgid "Stan obecny"
 msgstr ""
 
-#: inc/store-setup.php:2333
+#: inc/store-setup.php:2340
 msgid "Gotowe"
 msgstr ""
 
-#: inc/store-setup.php:2333
+#: inc/store-setup.php:2340
 msgid "Do zrobienia ręcznie"
 msgstr ""
 
-#: inc/store-setup.php:2342
+#: inc/store-setup.php:2349
 msgid "Narzędzie tego nie zmieni – zobacz obok, co możesz zrobić."
 msgstr ""
 
-#: inc/store-setup.php:2344
+#: inc/store-setup.php:2351
 msgid "Nic do zrobienia."
 msgstr ""
 
-#: inc/store-setup.php:2354
+#: inc/store-setup.php:2361
 msgid "Bez zmian – do sprawdzenia"
 msgstr ""
 
-#: inc/store-setup.php:2363
+#: inc/store-setup.php:2370
 msgid "Zastosuj zaznaczone"
 msgstr ""
 
-#: inc/store-setup.php:2365
+#: inc/store-setup.php:2372
 msgid "Narzędzie zrobiło już wszystko, co mogło. Kroki oznaczone „Do zrobienia ręcznie” wykonaj samodzielnie – podpowiedzi są w kolumnie „Stan obecny”."
 msgstr ""
 
-#: inc/store-setup.php:2367
+#: inc/store-setup.php:2374
 msgid "Wszystko jest już ustawione jak w podglądzie."
 msgstr ""
 
-#: inc/store-setup.php:2395 inc/store-setup.php:2493
+#: inc/store-setup.php:2402 inc/store-setup.php:2500
 msgid "Nie masz uprawnień do zmiany ustawień sklepu."
 msgstr ""
 
-#: inc/store-setup.php:2405
+#: inc/store-setup.php:2412
 msgid "Ustawianie sklepu już trwa (np. po podwójnym kliknięciu). Odczekaj chwilę i odśwież tę stronę."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2441
+#: inc/store-setup.php:2448
 msgid "%s (w koszu)"
 msgstr ""
 
-#: inc/store-setup.php:2448
+#: inc/store-setup.php:2455
 msgid "menu główne"
 msgstr ""
 
 #. translators: %s: list of missing pages and the menu.
-#: inc/store-setup.php:2479
+#: inc/store-setup.php:2486
 msgid "Motyw: w sklepie brakuje stron lub menu z podglądu (%s). Sprawdź i dodaj je na ekranie Ustawienia → Ustaw sklep."
 msgstr ""
 
-#: inc/store-setup.php:2483
+#: inc/store-setup.php:2490
 msgid "Nie pokazuj więcej"
 msgstr ""
 
@@ -1518,7 +1523,7 @@ msgid "Nie kończymy na sprzedaży"
 msgstr ""
 
 #: patterns/brand-story.php:36
-msgid "Klinika Trawnika to sklep i serwis sprzętu ogrodowego i leśnego w Czernicy. Pomagamy wybrać odpowiedni model, uczymy, jak go używać, a potem dbamy o jego serwis."
+msgid "KLINIKA TRAWNIKA to sklep i serwis sprzętu ogrodowego i leśnego w Czernicy. Pomagamy wybrać odpowiedni model, uczymy, jak go używać, a potem dbamy o jego serwis."
 msgstr ""
 
 #: patterns/checkout-header.php
@@ -2168,7 +2173,7 @@ msgid "Co mówią o nas klienci"
 msgstr ""
 
 #: patterns/page-reviews.php:28
-msgid "Tu znajdziesz opinie o Klinice Trawnika z Google i z naszego sklepu internetowego. Kupiłeś u nas sprzęt albo oddałeś go do serwisu? Daj znać, jak było."
+msgid "Tu znajdziesz opinie o sklepie KLINIKA TRAWNIKA z Google i z naszego sklepu internetowego. Kupiłeś u nas sprzęt albo oddałeś go do serwisu? Daj znać, jak było."
 msgstr ""
 
 #: patterns/page-service.php

@@ -1,6 +1,6 @@
 <?php
 /**
- * Klinika Trawnika store details used across patterns.
+ * KLINIKA TRAWNIKA store details used across patterns.
  *
  * Every pattern reads contact details from here, so a changed phone number
  * or address only needs to be updated in one place.
@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function witryna_store_info( $key = '' ) {
 	$info = array(
-		'name'       => 'Klinika Trawnika',
-		'company'    => 'Klinika Trawnika Łukasz Spychała',
+		'name'       => 'KLINIKA TRAWNIKA',
+		'company'    => 'KLINIKA TRAWNIKA Łukasz Spychała',
 		'phone'      => '603 047 842',
 		'phone_href' => '+48603047842',
 		'email'      => 'klinikatrawnika.czernica@gmail.com',

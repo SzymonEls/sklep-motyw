@@ -6,9 +6,9 @@ Motyw blokowy (Full Site Editing) dla WordPress 7.0+ i WooCommerce 10+
 Katalog główny repozytorium **jest motywem** (`style.css`, `theme.json`, `templates/`…),
 więc można go instalować bezpośrednio z GitHuba.
 
-## Klinika Trawnika
+## KLINIKA TRAWNIKA
 
-Od wersji 1.2.0 motyw jest dopasowany do sklepu Klinika Trawnika (dealer STIHL, Czernica):
+Od wersji 1.2.0 motyw jest dopasowany do sklepu KLINIKA TRAWNIKA (dealer STIHL, Czernica):
 grafitowo-pomarańczowa paleta, ostrzejsze rogi, pasek z adresem, godzinami, telefonem i TikTokiem.
 
 - **Dane sklepu** (telefon, e-mail, adres, NIP, godziny, TikTok, link do opinii Google) są w jednym

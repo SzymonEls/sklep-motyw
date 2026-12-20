@@ -33,7 +33,7 @@ $witryna_groups = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
-<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Klinika Trawnika to sklep i serwis sprzętu ogrodowego i leśnego w Czernicy. Pomagamy wybrać odpowiedni model, uczymy, jak go używać, a potem dbamy o jego serwis.', 'witryna' ); ?></p>
+<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'KLINIKA TRAWNIKA to sklep i serwis sprzętu ogrodowego i leśnego w Czernicy. Pomagamy wybrać odpowiedni model, uczymy, jak go używać, a potem dbamy o jego serwis.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"witryna-stats","style":{"spacing":{"blockGap":"var:preset|spacing|30","margin":{"top":"var:preset|spacing|30"},"padding":{"top":"var:preset|spacing|30"}},"border":{"top":{"color":"var:preset|color|line","width":"1px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"8rem"}} -->

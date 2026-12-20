@@ -476,7 +476,7 @@ ul.is-style-checklist li::before {
 		text-align: center;
 	}
 
-	/* Long shop names ("Klinika Trawnika Czernica") wrap instead of covering the icons. */
+	/* Long shop names ("KLINIKA TRAWNIKA Czernica") wrap instead of covering the icons. */
 	.witryna-header__inner.witryna-header__inner {
 		grid-template-columns: auto minmax(0, 1fr) auto;
 	}
@@ -976,7 +976,7 @@ ul.is-style-checklist li::before {
 	}
 }
 
-/* Klinika Trawnika: hardware store look
+/* KLINIKA TRAWNIKA: hardware store look
    ========================================================================== */
 
 /* Eyebrows read as bold, accented labels. */

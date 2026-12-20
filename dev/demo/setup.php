@@ -2,7 +2,7 @@
 /**
  * Demo store for the local Playground environment.
  *
- * Creates the Klinika Trawnika store: STIHL categories and products from
+ * Creates the KLINIKA TRAWNIKA store: STIHL categories and products from
  * stihl-products.json, blog posts, pages, a navigation menu, shipping and
  * payment methods and a sample order. No reviews are created: the theme only
  * shows real ones.
@@ -276,4 +276,4 @@ flush_rewrite_rules();
 delete_transient( 'wc_term_counts' );
 wc_delete_product_transients();
 
-echo "Klinika Trawnika demo store is ready (" . count( $witryna_product_ids ) . " products).\n";
+echo "KLINIKA TRAWNIKA demo store is ready (" . count( $witryna_product_ids ) . " products).\n";

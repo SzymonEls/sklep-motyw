@@ -80,7 +80,7 @@ function witryna_setup_template_pages() {
 function witryna_setup_site_options() {
 	return array(
 		'identity' => array(
-			'blogname'        => 'Klinika Trawnika',
+			'blogname'        => 'KLINIKA TRAWNIKA',
 			'blogdescription' => 'Autoryzowany dealer STIHL – sklep i serwis',
 		),
 		'address'  => array(
@@ -1784,7 +1784,14 @@ function witryna_setup_identity_row() {
 		return witryna_setup_row( $row );
 	}
 
-	$row['checked'] = ( $name_ok || witryna_setup_is_default_identity( $name ) ) && ( $desc_ok || witryna_setup_is_default_identity( $desc ) );
+	// "Klinika Trawnika" from older versions differs only in letter case: the step capitalises it.
+	$name_case = ! $name_ok && mb_strtolower( html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) ) === mb_strtolower( $options['blogname'] );
+
+	$row['checked'] = ( $name_ok || $name_case || witryna_setup_is_default_identity( $name ) ) && ( $desc_ok || witryna_setup_is_default_identity( $desc ) );
+	if ( $name_case && $row['checked'] ) {
+		/* translators: %s: site title. */
+		$row['notes'][] = sprintf( __( 'Poprawna nazwa to „%s”, wielkimi literami.', 'witryna' ), $options['blogname'] );
+	}
 	if ( ! $row['checked'] ) {
 		$row['notes'][] = __( 'Masz już własną nazwę lub opis, więc ten krok nie jest zaznaczony.', 'witryna' );
 	}
