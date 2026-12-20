@@ -1965,16 +1965,16 @@ msgid "Delivery and returns"
 msgstr "Dostawa i zwroty"
 
 #: patterns/hidden-product-details.php:42
-msgid "Orders placed on business days before 2 pm are shipped the same day."
-msgstr "Zamówienia złożone w dni robocze do 14:00 wysyłamy tego samego dnia."
+msgid "Choose courier delivery or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering."
+msgstr "Przy zamówieniu wybierzesz kuriera albo odbiór osobisty w sklepie w Czernicy. Koszt dostawy zobaczysz w koszyku przed złożeniem zamówienia."
 
 #: patterns/hidden-product-details.php:46
-msgid "Choose courier delivery, a parcel locker or in-store pickup at checkout."
-msgstr "Przy zamówieniu wybierzesz kuriera, paczkomat lub odbiór osobisty w salonie."
+msgid "Pay through PayU (bank transfer, BLIK or card). For items in stock you can also pay on collection."
+msgstr "Zapłacisz przez PayU (przelew, BLIK lub karta). Za sprzęt dostępny od ręki możesz też zapłacić przy odbiorze."
 
 #: patterns/hidden-product-details.php:50
-msgid "You can return the product within 30 days without giving a reason."
-msgstr "Produkt możesz zwrócić w ciągu 30 dni bez podawania przyczyny."
+msgid "You can return a product bought online within 14 days without giving a reason."
+msgstr "Produkt kupiony przez internet możesz zwrócić w ciągu 14 dni bez podawania przyczyny."
 
 #: patterns/hidden-product-filters.php
 msgctxt "Pattern title"
@@ -2034,18 +2034,17 @@ msgctxt "Pattern description"
 msgid "Delivery, returns and payment reassurance shown next to the add to cart button."
 msgstr "Informacje o dostawie, zwrotach i płatnościach wyświetlane przy przycisku dodawania do koszyka."
 
-#. translators: %s: order value, e.g. 199 zł.
 #: patterns/hidden-product-trust.php:17
-msgid "<strong>Free delivery</strong> on orders over %s, dispatched within 24 hours"
-msgstr "<strong>Darmowa dostawa</strong> od %s, wysyłka w ciągu 24 godzin"
+msgid "<strong>Courier delivery</strong> or in-store pickup in Czernica"
+msgstr "<strong>Wysyłka kurierem</strong> lub odbiór osobisty w Czernicy"
 
 #: patterns/hidden-product-trust.php:25
-msgid "<strong>30 days</strong> to return or exchange, free of charge"
-msgstr "<strong>30 dni</strong> na bezpłatny zwrot lub wymianę"
+msgid "<strong>14 days</strong> to return an online purchase without giving a reason"
+msgstr "<strong>14 dni</strong> na zwrot zakupu online bez podania przyczyny"
 
 #: patterns/hidden-product-trust.php:33
-msgid "<strong>Secure payments</strong> by card, bank transfer or mobile wallet"
-msgstr "<strong>Bezpieczne płatności</strong> kartą, przelewem lub portfelem mobilnym"
+msgid "<strong>Secure payments</strong> through PayU, or on collection for items in stock"
+msgstr "<strong>Bezpieczne płatności</strong> przez PayU, a za sprzęt dostępny od ręki także przy odbiorze"
 
 #: patterns/hidden-related-products.php
 msgctxt "Pattern title"

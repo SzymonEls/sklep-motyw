@@ -39,15 +39,15 @@
 <!-- wp:accordion-panel -->
 <div role="region" class="wp-block-accordion-panel"><!-- wp:list {"className":"is-style-checklist"} -->
 <ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Orders placed on business days before 2 pm are shipped the same day.', 'witryna' ); ?></li>
+<li><?php esc_html_e( 'Choose courier delivery or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering.', 'witryna' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Choose courier delivery, a parcel locker or in-store pickup at checkout.', 'witryna' ); ?></li>
+<li><?php esc_html_e( 'Pay through PayU (bank transfer, BLIK or card). For items in stock you can also pay on collection.', 'witryna' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'You can return the product within 30 days without giving a reason.', 'witryna' ); ?></li>
+<li><?php esc_html_e( 'You can return a product bought online within 14 days without giving a reason.', 'witryna' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:accordion-panel --></div>

@@ -14,7 +14,7 @@
 <div class="wp-block-group"><!-- wp:icon {"icon":"witryna/truck","style":{"dimensions":{"width":"22px"}}} /-->
 
 <!-- wp:paragraph -->
-<p><?php echo wp_kses_post( sprintf( /* translators: %s: order value, e.g. 199 zł. */ __( '<strong>Free delivery</strong> on orders over %s, dispatched within 24 hours', 'witryna' ), esc_html( witryna_price_label( 199 ) ) ) ); ?></p>
+<p><?php echo wp_kses_post( __( '<strong>Courier delivery</strong> or in-store pickup in Czernica', 'witryna' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -22,7 +22,7 @@
 <div class="wp-block-group"><!-- wp:icon {"icon":"witryna/return","style":{"dimensions":{"width":"22px"}}} /-->
 
 <!-- wp:paragraph -->
-<p><?php echo wp_kses_post( __( '<strong>30 days</strong> to return or exchange, free of charge', 'witryna' ) ); ?></p>
+<p><?php echo wp_kses_post( __( '<strong>14 days</strong> to return an online purchase without giving a reason', 'witryna' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -30,7 +30,7 @@
 <div class="wp-block-group"><!-- wp:icon {"icon":"witryna/lock","style":{"dimensions":{"width":"22px"}}} /-->
 
 <!-- wp:paragraph -->
-<p><?php echo wp_kses_post( __( '<strong>Secure payments</strong> by card, bank transfer or mobile wallet', 'witryna' ) ); ?></p>
+<p><?php echo wp_kses_post( __( '<strong>Secure payments</strong> through PayU, or on collection for items in stock', 'witryna' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -1963,15 +1963,15 @@ msgid "Delivery and returns"
 msgstr ""
 
 #: patterns/hidden-product-details.php:42
-msgid "Orders placed on business days before 2 pm are shipped the same day."
+msgid "Choose courier delivery or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering."
 msgstr ""
 
 #: patterns/hidden-product-details.php:46
-msgid "Choose courier delivery, a parcel locker or in-store pickup at checkout."
+msgid "Pay through PayU (bank transfer, BLIK or card). For items in stock you can also pay on collection."
 msgstr ""
 
 #: patterns/hidden-product-details.php:50
-msgid "You can return the product within 30 days without giving a reason."
+msgid "You can return a product bought online within 14 days without giving a reason."
 msgstr ""
 
 #: patterns/hidden-product-filters.php
@@ -2032,17 +2032,16 @@ msgctxt "Pattern description"
 msgid "Delivery, returns and payment reassurance shown next to the add to cart button."
 msgstr ""
 
-#. translators: %s: order value, e.g. 199 zł.
 #: patterns/hidden-product-trust.php:17
-msgid "<strong>Free delivery</strong> on orders over %s, dispatched within 24 hours"
+msgid "<strong>Courier delivery</strong> or in-store pickup in Czernica"
 msgstr ""
 
 #: patterns/hidden-product-trust.php:25
-msgid "<strong>30 days</strong> to return or exchange, free of charge"
+msgid "<strong>14 days</strong> to return an online purchase without giving a reason"
 msgstr ""
 
 #: patterns/hidden-product-trust.php:33
-msgid "<strong>Secure payments</strong> by card, bank transfer or mobile wallet"
+msgid "<strong>Secure payments</strong> through PayU, or on collection for items in stock"
 msgstr ""
 
 #: patterns/hidden-related-products.php

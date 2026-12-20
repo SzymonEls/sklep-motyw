@@ -257,3 +257,49 @@ function witryna_account_order_status( $order ) {
 	);
 }
 add_action( 'woocommerce_my_account_my_orders_column_order-status', 'witryna_account_order_status' );
+
+/**
+ * Offers "Płatność przy odbiorze" (cash on delivery) only for items in stock.
+ *
+ * The store takes payment on collection only for equipment it has on the
+ * shelf. When the cart, or the order being paid again, holds a product that is
+ * out of stock or on backorder (also when the quantity exceeds the managed
+ * stock), the cod gateway is hidden and the customer pays through PayU. The
+ * Store API checks the same list, so the block checkout follows it.
+ *
+ * @param WC_Payment_Gateway[] $gateways Available gateways, keyed by id.
+ * @return WC_Payment_Gateway[]
+ */
+function witryna_cod_only_in_stock( $gateways ) {
+	if ( ! isset( $gateways['cod'] ) || ! function_exists( 'WC' ) ) {
+		return $gateways;
+	}
+
+	$items = array();
+
+	if ( is_wc_endpoint_url( 'order-pay' ) ) {
+		$order = wc_get_order( absint( get_query_var( 'order-pay' ) ) );
+		if ( $order ) {
+			foreach ( $order->get_items() as $item ) {
+				$items[] = array( $item->get_product(), 0 );
+			}
+		}
+	} elseif ( WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $item ) {
+			$items[] = array( $item['data'], (int) $item['quantity'] );
+		}
+	}
+
+	foreach ( $items as list( $product, $quantity ) ) {
+		if ( ! $product instanceof WC_Product ) {
+			continue;
+		}
+		if ( ! $product->is_in_stock() || $product->is_on_backorder( $quantity ) ) {
+			unset( $gateways['cod'] );
+			break;
+		}
+	}
+
+	return $gateways;
+}
+add_filter( 'woocommerce_available_payment_gateways', 'witryna_cod_only_in_stock' );
