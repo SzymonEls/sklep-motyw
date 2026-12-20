@@ -21,7 +21,7 @@ grafitowo-pomarańczowa paleta, ostrzejsze rogi, pasek z adresem, godzinami, tel
   trzeba przywieźć do sklepu i odebrać w nim po naprawie.
 - **Płatność przy odbiorze tylko za sprzęt na stanie** (od 1.3.2): metoda „Płatność przy odbiorze”
   (`cod`) znika z kasy, gdy w koszyku jest produkt bez stanu albo „na zamówienie” (także gdy ilość
-  przekracza stan magazynowy). Wtedy zostaje PayU. Karta produktu podaje: kurier lub odbiór osobisty,
+  przekracza stan magazynowy). Wtedy zostaje PayU. Karta produktu podaje: kurier, paczkomat lub odbiór osobisty,
   PayU albo płatność przy odbiorze za sprzęt dostępny od ręki, 14 dni na zwrot.
 - **Opinie**: blok `witryna/reviews` (strona główna i /opinie) pokazuje opinie z Google (wyświetla je
   sam Google, patrz niżej) i zatwierdzone opinie produktów z WooCommerce, od najnowszych, z każdą

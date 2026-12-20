@@ -1963,7 +1963,7 @@ msgid "Delivery and returns"
 msgstr ""
 
 #: patterns/hidden-product-details.php:42
-msgid "Choose courier delivery or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering."
+msgid "Choose courier delivery, a parcel locker or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering."
 msgstr ""
 
 #: patterns/hidden-product-details.php:46
@@ -2033,7 +2033,7 @@ msgid "Delivery, returns and payment reassurance shown next to the add to cart b
 msgstr ""
 
 #: patterns/hidden-product-trust.php:17
-msgid "<strong>Courier delivery</strong> or in-store pickup in Czernica"
+msgid "<strong>Courier or parcel locker</strong> delivery, or in-store pickup in Czernica"
 msgstr ""
 
 #: patterns/hidden-product-trust.php:25

@@ -7,7 +7,7 @@ return array(
 	'messages' => array(
 		'%s product' => '%s produkt' . "\0" . '%s produkty' . "\0" . '%s produktów',
 		'<strong>14 days</strong> to return an online purchase without giving a reason' => '<strong>14 dni</strong> na zwrot zakupu online bez podania przyczyny',
-		'<strong>Courier delivery</strong> or in-store pickup in Czernica' => '<strong>Wysyłka kurierem</strong> lub odbiór osobisty w Czernicy',
+		'<strong>Courier or parcel locker</strong> delivery, or in-store pickup in Czernica' => '<strong>Kurier lub paczkomat</strong> albo odbiór osobisty w Czernicy',
 		'<strong>Secure payments</strong> through PayU, or on collection for items in stock' => '<strong>Bezpieczne płatności</strong> przez PayU, a za sprzęt dostępny od ręki także przy odbiorze',
 		'All articles' => 'Wszystkie artykuły',
 		'All products' => 'Wszystkie produkty',
@@ -25,7 +25,7 @@ return array(
 		'Categories' => 'Kategorie',
 		'Category' => 'Kategoria',
 		'Checkout steps' => 'Kroki zamówienia',
-		'Choose courier delivery or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering.' => 'Przy zamówieniu wybierzesz kuriera albo odbiór osobisty w sklepie w Czernicy. Koszt dostawy zobaczysz w koszyku przed złożeniem zamówienia.',
+		'Choose courier delivery, a parcel locker or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering.' => 'Przy zamówieniu wybierzesz kuriera, paczkomat albo odbiór osobisty w sklepie w Czernicy. Koszt dostawy zobaczysz w koszyku przed złożeniem zamówienia.',
 		'Clear filters' => 'Wyczyść filtry',
 		'Color name' . "\4" . 'Accent' => 'Akcent',
 		'Color name' . "\4" . 'Accent soft' => 'Jasny akcent',

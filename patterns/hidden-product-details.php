@@ -39,7 +39,7 @@
 <!-- wp:accordion-panel -->
 <div role="region" class="wp-block-accordion-panel"><!-- wp:list {"className":"is-style-checklist"} -->
 <ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Choose courier delivery or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering.', 'witryna' ); ?></li>
+<li><?php esc_html_e( 'Choose courier delivery, a parcel locker or in-store pickup in Czernica at checkout. You will see the delivery cost in the cart before ordering.', 'witryna' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

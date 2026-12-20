@@ -14,7 +14,7 @@
 <div class="wp-block-group"><!-- wp:icon {"icon":"witryna/truck","style":{"dimensions":{"width":"22px"}}} /-->
 
 <!-- wp:paragraph -->
-<p><?php echo wp_kses_post( __( '<strong>Courier delivery</strong> or in-store pickup in Czernica', 'witryna' ) ); ?></p>
+<p><?php echo wp_kses_post( __( '<strong>Courier or parcel locker</strong> delivery, or in-store pickup in Czernica', 'witryna' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
