@@ -148,6 +148,8 @@ function witryna_product_card_image( $content, $block, $instance ) {
 		return $content;
 	}
 
+	$content = witryna_product_card_image_priority( $content, ! empty( $instance->context['query']['inherit'] ) );
+
 	$badges = '';
 	if ( ! $product->is_in_stock() ) {
 		$badges .= '<span class="witryna-badge witryna-badge--soldout">' . esc_html__( 'Sold out', 'witryna' ) . '</span>';
@@ -189,11 +191,13 @@ function witryna_product_card_image( $content, $block, $instance ) {
 		'large',
 		false,
 		array(
-			'class'       => 'witryna-hover-image',
-			'alt'         => '',
-			'aria-hidden' => 'true',
-			'loading'     => 'lazy',
-			'decoding'    => 'async',
+			'class'         => 'witryna-hover-image',
+			'alt'           => '',
+			'aria-hidden'   => 'true',
+			'loading'       => 'lazy',
+			'decoding'      => 'async',
+			// Only shown on hover: never compete with the visible product photos.
+			'fetchpriority' => 'low',
 		)
 	);
 
@@ -206,6 +210,50 @@ function witryna_product_card_image( $content, $block, $instance ) {
 	return $count ? $updated : $content;
 }
 add_filter( 'render_block_woocommerce/product-image', 'witryna_product_card_image', 10, 3 );
+
+/**
+ * Loads the photos of the first row of the shop grid right away.
+ *
+ * WooCommerce marks every card photo as lazy, so the browser waits for the
+ * layout before it even asks for the photos in view, and the products appear
+ * late. In the main shop, category and search grid the first cards load
+ * eagerly (the first one with high priority) and get real sizes, because the
+ * "auto" size only works for lazy images. Other product lists, e.g. on the
+ * home page, stay lazy.
+ *
+ * @param string $content Rendered product image block.
+ * @param bool   $main    Whether the card belongs to the main (inherited) query.
+ * @return string
+ */
+function witryna_product_card_image_priority( $content, $main ) {
+	static $seen = 0;
+
+	/**
+	 * Filters how many cards of the main shop grid load their photo eagerly.
+	 *
+	 * @param int $count Number of cards. Default 3, one row on a computer.
+	 */
+	$eager = (int) apply_filters( 'witryna_eager_product_images', 3 );
+
+	if ( ! $main || $seen >= $eager ) {
+		return $content;
+	}
+
+	$priority = 0 === $seen ? ' fetchpriority="high"' : '';
+	++$seen;
+
+	return (string) preg_replace_callback(
+		'/<img\b[^>]*>/i',
+		static function ( $match ) use ( $priority ) {
+			$img = preg_replace( '/\s(?:loading|fetchpriority)="[^"]*"/i', '', $match[0] );
+			$img = preg_replace( '/\ssizes="[^"]*"/i', ' sizes="(max-width: 599px) 50vw, 360px"', $img );
+
+			return preg_replace( '/^<img\b/i', '<img loading="eager"' . $priority, $img );
+		},
+		$content,
+		1
+	);
+}
 
 /**
  * Uses a lighter separator in breadcrumbs.
