@@ -69,10 +69,16 @@ $witryna_quick = array(
 <!-- wp:list {"className":"witryna-quick__list is-style-plain"} -->
 <ul class="wp-block-list witryna-quick__list is-style-plain">
 <?php foreach ( $witryna_quick as $witryna_item ) : ?>
-<?php $witryna_term = get_term_by( 'slug', $witryna_item[1], 'product_cat' ); ?>
-<?php $witryna_link = $witryna_term ? get_term_link( $witryna_term ) : $witryna_shop; ?>
+<?php
+// A category the shop does not have yet (e.g. parts before they are imported) is left out.
+$witryna_term = get_term_by( 'slug', $witryna_item[1], 'product_cat' );
+$witryna_link = $witryna_term ? get_term_link( $witryna_term ) : null;
+if ( ! $witryna_link || is_wp_error( $witryna_link ) ) {
+	continue;
+}
+?>
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url( is_wp_error( $witryna_link ) ? $witryna_shop : $witryna_link ); ?>"><?php echo esc_html( $witryna_item[0] ); ?></a></li>
+<li><a href="<?php echo esc_url( $witryna_link ); ?>"><?php echo esc_html( $witryna_item[0] ); ?></a></li>
 <!-- /wp:list-item -->
 <?php endforeach; ?>
 </ul>

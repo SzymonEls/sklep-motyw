@@ -15,7 +15,10 @@ grafitowo-pomarańczowa paleta, ostrzejsze rogi, pasek z adresem, godzinami, tel
   miejscu: `inc/klinika.php` → `witryna_store_info()`. Można je też nadpisać filtrem `witryna_store_info`.
 - **Strony** dostają gotowy układ automatycznie po slugu (szablony `templates/page-{slug}.html`):
   `serwis`, `kontakt`, `opinie`, `social-media`, `o-firmie`. Wystarczy utworzyć pustą stronę o takim
-  adresie. Treść wpisana w edytorze pojawia się pod gotowym układem (np. formularz zgłoszenia serwisu).
+  adresie. Treść wpisana w edytorze pojawia się pod gotowym układem (np. dodatkowa informacja).
+- **Kontakt tylko telefoniczny, bez odbioru i dowozu sprzętu**: strony podają tylko telefon (e-mail
+  zostaje w `witryna_store_info()` do regulaminu i spraw formalnych). Teksty serwisu mówią, że sprzęt
+  trzeba przywieźć do sklepu i odebrać w nim po naprawie.
 - **Opinie**: blok `witryna/reviews` (strona główna i /opinie) pokazuje opinie z Google (wyświetla je
   sam Google, patrz niżej) i zatwierdzone opinie produktów z WooCommerce, od najnowszych, z każdą
   oceną, nigdy przykładowe. Na /opinie jest też informacja, czy i jak opinie są weryfikowane.

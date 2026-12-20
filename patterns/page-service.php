@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page, wp_template
  * Viewport Width: 1400
- * Description: Service page: intro with call to action, equipment serviced, scope of work, how a repair works and a service request section with phone and a pre-filled e-mail.
+ * Description: Service page: intro with call to action, equipment serviced, scope of work, how a repair works and how to report equipment by phone and bring it to the store.
  *
  * @package Witryna
  */
@@ -32,9 +32,6 @@ $witryna_scope = array(
 	__( 'Przygotowanie sprzętu do zimy i do sezonu', 'witryna' ),
 );
 
-$witryna_mail_subject = __( 'Zgłoszenie serwisowe', 'witryna' );
-$witryna_mail_body    = __( "Imię i nazwisko:\nTelefon:\nRodzaj sprzętu:\nMarka i model:\nOpis usterki:\nCzy potrzebny odbiór sprzętu (tak/nie):\nAdres odbioru:\n", 'witryna' );
-$witryna_mail_href    = 'mailto:' . $witryna_info['email'] . '?subject=' . rawurlencode( $witryna_mail_subject ) . '&body=' . rawurlencode( $witryna_mail_body );
 ?>
 <!-- wp:group {"align":"full","className":"witryna-hero witryna-hero--page is-style-section-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull witryna-hero witryna-hero--page is-style-section-dark" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
@@ -126,10 +123,10 @@ $witryna_mail_href    = 'mailto:' . $witryna_info['email'] . '?subject=' . rawur
 
 <?php
 $witryna_steps = array(
-	array( __( 'Zgłoś sprzęt', 'witryna' ), __( 'Zadzwoń albo wyślij zgłoszenie poniżej.', 'witryna' ) ),
-	array( __( 'Przywieź lub umów odbiór', 'witryna' ), __( 'W okolicy Czernicy możemy odebrać sprzęt od Ciebie.', 'witryna' ) ),
+	array( __( 'Zadzwoń', 'witryna' ), __( 'Powiedz, jaki to sprzęt i co mu dolega.', 'witryna' ) ),
+	array( __( 'Przywieź sprzęt', 'witryna' ), __( 'Przywieź go do sklepu w Czernicy w godzinach otwarcia. Nie odbieramy sprzętu od klientów.', 'witryna' ) ),
 	array( __( 'Wycena przed naprawą', 'witryna' ), __( 'Po diagnozie dzwonimy z ceną. Naprawiamy po Twojej zgodzie.', 'witryna' ) ),
-	array( __( 'Odbierz sprawny sprzęt', 'witryna' ), __( 'Odbierasz go u nas albo go odwozimy.', 'witryna' ) ),
+	array( __( 'Odbierz sprawny sprzęt', 'witryna' ), __( 'Gdy będzie gotowy, zadzwonimy. Odbierasz go w sklepie, nie odwozimy sprzętu.', 'witryna' ) ),
 );
 foreach ( $witryna_steps as $witryna_index => $witryna_step ) :
 	?>
@@ -166,16 +163,16 @@ foreach ( $witryna_steps as $witryna_index => $witryna_step ) :
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted"} -->
-<p class="has-muted-color has-text-color"><?php esc_html_e( 'Podaj rodzaj sprzętu, markę i model oraz krótko opisz usterkę. Oddzwonimy, żeby ustalić termin i ewentualny odbiór.', 'witryna' ); ?></p>
+<p class="has-muted-color has-text-color"><?php echo esc_html( sprintf( /* translators: %s: store address. */ __( 'Zadzwoń i podaj rodzaj sprzętu, markę i model oraz krótko opisz usterkę. Sprzęt przywieź do sklepu (%s) w godzinach otwarcia. Nie odbieramy ani nie odwozimy sprzętu, a zgłoszenia przyjmujemy tylko telefonicznie.', 'witryna' ), witryna_store_address() ) ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $witryna_mail_href, array( 'mailto' ) ); ?>"><?php esc_html_e( 'Wyślij zgłoszenie e-mailem', 'witryna' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:<?php echo esc_attr( $witryna_info['phone_href'] ); ?>"><?php echo esc_html( sprintf( /* translators: %s: phone number. */ __( 'Zadzwoń: %s', 'witryna' ), $witryna_info['phone'] ) ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:<?php echo esc_attr( $witryna_info['phone_href'] ); ?>"><?php echo esc_html( sprintf( /* translators: %s: phone number. */ __( 'Zadzwoń: %s', 'witryna' ), $witryna_info['phone'] ) ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( witryna_store_map_url() ); ?>" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Wyznacz trasę', 'witryna' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->

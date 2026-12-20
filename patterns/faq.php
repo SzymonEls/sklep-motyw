@@ -29,7 +29,7 @@ $witryna_faq = array(
 	),
 	array(
 		__( 'Czy odbieracie sprzęt do serwisu?', 'witryna' ),
-		__( 'W okolicy Czernicy możemy odebrać sprzęt i odwieźć go po naprawie. Zadzwoń, żeby ustalić termin.', 'witryna' ),
+		__( 'Nie. Nie odbieramy ani nie odwozimy sprzętu. Przywieź go do sklepu w Czernicy w godzinach otwarcia, a po naprawie odbierz u nas. Zadzwonimy, gdy będzie gotowy.', 'witryna' ),
 	),
 	array(
 		__( 'Jak zwrócić towar kupiony przez internet?', 'witryna' ),
@@ -49,7 +49,7 @@ $witryna_faq = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted"} -->
-<p class="has-muted-color has-text-color"><?php esc_html_e( 'Nie znalazłeś odpowiedzi? Zadzwoń albo napisz, chętnie pomożemy w wyborze sprzętu, zamówieniu i serwisie.', 'witryna' ); ?></p>
+<p class="has-muted-color has-text-color"><?php esc_html_e( 'Nie znalazłeś odpowiedzi? Zadzwoń, chętnie pomożemy w wyborze sprzętu, zamówieniu i serwisie.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

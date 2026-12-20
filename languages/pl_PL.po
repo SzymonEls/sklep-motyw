@@ -319,7 +319,7 @@ msgstr ""
 msgid "Otwórz w Mapach Google"
 msgstr ""
 
-#: blocks/map/render.php:47 patterns/page-contact.php:37 patterns/store-visit.php:40
+#: blocks/map/render.php:47 patterns/page-contact.php:37 patterns/page-service.php:175 patterns/store-visit.php:40
 msgid "Wyznacz trasę"
 msgstr ""
 
@@ -1600,7 +1600,7 @@ msgid "Czy odbieracie sprzęt do serwisu?"
 msgstr ""
 
 #: patterns/faq.php:32
-msgid "W okolicy Czernicy możemy odebrać sprzęt i odwieźć go po naprawie. Zadzwoń, żeby ustalić termin."
+msgid "Nie. Nie odbieramy ani nie odwozimy sprzętu. Przywieź go do sklepu w Czernicy w godzinach otwarcia, a po naprawie odbierz u nas. Zadzwonimy, gdy będzie gotowy."
 msgstr ""
 
 #: patterns/faq.php:35
@@ -1620,7 +1620,7 @@ msgid "Najczęstsze pytania"
 msgstr ""
 
 #: patterns/faq.php:52
-msgid "Nie znalazłeś odpowiedzi? Zadzwoń albo napisz, chętnie pomożemy w wyborze sprzętu, zamówieniu i serwisie."
+msgid "Nie znalazłeś odpowiedzi? Zadzwoń, chętnie pomożemy w wyborze sprzętu, zamówieniu i serwisie."
 msgstr ""
 
 #: patterns/faq.php:57
@@ -1765,7 +1765,7 @@ msgid "Top bar with store details (STIHL dealer, address, hours, phone, TikTok),
 msgstr ""
 
 #. translators: %s: phone number.
-#: patterns/header.php:31 patterns/page-contact.php:33 patterns/page-service.php:59 patterns/page-service.php:178 patterns/promo-split.php:59
+#: patterns/header.php:31 patterns/page-contact.php:33 patterns/page-service.php:56 patterns/page-service.php:171 patterns/promo-split.php:59
 msgid "Zadzwoń: %s"
 msgstr ""
 
@@ -2126,15 +2126,15 @@ msgstr "Strona kontaktowa"
 
 #: patterns/page-contact.php
 msgctxt "Pattern description"
-msgid "Contact page with address and map link, opening hours, phone and e-mail, company details and frequently asked questions."
+msgid "Contact page with address and map link, opening hours, phone, company details and frequently asked questions."
 msgstr ""
 
 #: patterns/page-contact.php:24
-msgid "Zadzwoń, napisz albo wpadnij"
+msgid "Zadzwoń albo wpadnij"
 msgstr ""
 
 #: patterns/page-contact.php:28
-msgid "Pytanie o sprzęt, zamówienie albo serwis? Najszybciej złapiesz nas telefonicznie w godzinach otwarcia sklepu."
+msgid "Pytanie o sprzęt, zamówienie albo serwis? Zadzwoń w godzinach otwarcia sklepu. Kontakt z nami jest tylko telefoniczny."
 msgstr ""
 
 #: patterns/page-contact.php:52
@@ -2181,7 +2181,7 @@ msgstr "Strona serwisu"
 
 #: patterns/page-service.php
 msgctxt "Pattern description"
-msgid "Service page: intro with call to action, equipment serviced, scope of work, how a repair works and a service request section with phone and a pre-filled e-mail."
+msgid "Service page: intro with call to action, equipment serviced, scope of work, how a repair works and how to report equipment by phone and bring it to the store."
 msgstr ""
 
 #: patterns/page-service.php:18
@@ -2248,88 +2248,85 @@ msgstr ""
 msgid "Przygotowanie sprzętu do zimy i do sezonu"
 msgstr ""
 
-#: patterns/page-service.php:35 patterns/page-service.php:161
-msgid "Zgłoszenie serwisowe"
-msgstr ""
-
-#: patterns/page-service.php:42
+#: patterns/page-service.php:39
 msgid "Serwis sprzętu ogrodowego"
 msgstr ""
 
-#: patterns/page-service.php:46
+#: patterns/page-service.php:43
 msgid "Serwis kosiarek, pilarek i kos w Czernicy"
 msgstr ""
 
-#: patterns/page-service.php:50 patterns/promo-split.php:40
+#: patterns/page-service.php:47 patterns/promo-split.php:40
 msgid "Regularny przegląd to najtańszy sposób, żeby sprzęt działał długo i bez niespodzianek. Zajmujemy się wszystkim, od wymiany oleju po naprawę silnika."
 msgstr ""
 
-#: patterns/page-service.php:55 patterns/page-service.php:165
+#: patterns/page-service.php:52 patterns/page-service.php:162
 msgid "Zgłoś sprzęt do serwisu"
 msgstr ""
 
-#: patterns/page-service.php:68
+#: patterns/page-service.php:65
 msgid "Co serwisujemy"
 msgstr ""
 
-#: patterns/page-service.php:72
+#: patterns/page-service.php:69
 msgid "STIHL i sprzęt innych producentów"
 msgstr ""
 
-#: patterns/page-service.php:99
+#: patterns/page-service.php:96
 msgid "Zakres usług"
 msgstr ""
 
-#: patterns/page-service.php:103
+#: patterns/page-service.php:100
 msgid "Od przeglądu po naprawę silnika"
 msgstr ""
 
-#: patterns/page-service.php:117
+#: patterns/page-service.php:114
 msgid "Ostateczną cenę podajemy po diagnozie, zanim zaczniemy naprawę. Przeglądy najlepiej zlecać zimą lub wczesną wiosną: w sezonie czas oczekiwania jest dłuższy."
 msgstr ""
 
-#: patterns/page-service.php:124 patterns/promo-split.php:67
+#: patterns/page-service.php:121 patterns/promo-split.php:67
 msgid "Jak to działa"
 msgstr ""
 
-#: patterns/page-service.php:129 patterns/promo-split.php:22
-msgid "Zgłoś sprzęt"
+#: patterns/page-service.php:126 patterns/promo-split.php:22
+msgid "Zadzwoń"
 msgstr ""
 
-#: patterns/page-service.php:129
-msgid "Zadzwoń albo wyślij zgłoszenie poniżej."
+#: patterns/page-service.php:126 patterns/promo-split.php:22
+msgid "Powiedz, jaki to sprzęt i co mu dolega."
 msgstr ""
 
-#: patterns/page-service.php:130 patterns/promo-split.php:23
-msgid "Przywieź lub umów odbiór"
+#: patterns/page-service.php:127 patterns/promo-split.php:23
+msgid "Przywieź sprzęt"
 msgstr ""
 
-#: patterns/page-service.php:130 patterns/promo-split.php:23
-msgid "W okolicy Czernicy możemy odebrać sprzęt od Ciebie."
+#: patterns/page-service.php:127 patterns/promo-split.php:23
+msgid "Przywieź go do sklepu w Czernicy w godzinach otwarcia. Nie odbieramy sprzętu od klientów."
 msgstr ""
 
-#: patterns/page-service.php:131 patterns/promo-split.php:24
+#: patterns/page-service.php:128 patterns/promo-split.php:24
 msgid "Wycena przed naprawą"
 msgstr ""
 
-#: patterns/page-service.php:131 patterns/promo-split.php:24
+#: patterns/page-service.php:128 patterns/promo-split.php:24
 msgid "Po diagnozie dzwonimy z ceną. Naprawiamy po Twojej zgodzie."
 msgstr ""
 
-#: patterns/page-service.php:132 patterns/promo-split.php:25
+#: patterns/page-service.php:129 patterns/promo-split.php:25
 msgid "Odbierz sprawny sprzęt"
 msgstr ""
 
-#: patterns/page-service.php:132
-msgid "Odbierasz go u nas albo go odwozimy."
+#: patterns/page-service.php:129 patterns/promo-split.php:25
+msgid "Gdy będzie gotowy, zadzwonimy. Odbierasz go w sklepie, nie odwozimy sprzętu."
 msgstr ""
 
-#: patterns/page-service.php:169
-msgid "Podaj rodzaj sprzętu, markę i model oraz krótko opisz usterkę. Oddzwonimy, żeby ustalić termin i ewentualny odbiór."
+#: patterns/page-service.php:158
+msgid "Zgłoszenie serwisowe"
 msgstr ""
 
-#: patterns/page-service.php:174
-msgid "Wyślij zgłoszenie e-mailem"
+#. translators: %s: store address.
+#: patterns/page-service.php:166
+msgid "Zadzwoń i podaj rodzaj sprzętu, markę i model oraz krótko opisz usterkę. Sprzęt przywieź do sklepu (%s) w godzinach otwarcia. Nie odbieramy ani nie odwozimy sprzętu, a zgłoszenia przyjmujemy tylko telefonicznie."
 msgstr ""
 
 #: patterns/page-social.php
@@ -2396,14 +2393,6 @@ msgstr ""
 
 #: patterns/promo-split.php:18
 msgid "Oryginalne części STIHL"
-msgstr ""
-
-#: patterns/promo-split.php:22
-msgid "Zadzwoń albo wypełnij formularz na stronie serwisu."
-msgstr ""
-
-#: patterns/promo-split.php:25
-msgid "Gotowy do pracy, sprawdzony na miejscu."
 msgstr ""
 
 #: patterns/promo-split.php:36
@@ -2513,11 +2502,11 @@ msgid "Godziny otwarcia"
 msgstr ""
 
 #: patterns/store-visit.php:67
-msgid "Telefon i e-mail"
+msgid "Telefon"
 msgstr ""
 
 #: patterns/store-visit.php:75
-msgid "W godzinach otwarcia najszybciej złapiesz nas telefonicznie."
+msgid "Kontakt tylko telefoniczny, w godzinach otwarcia sklepu."
 msgstr ""
 
 #: patterns/testimonials.php
