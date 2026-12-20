@@ -7,7 +7,7 @@
  * Block Types: core/post-content
  * Post Types: page, wp_template
  * Viewport Width: 1400
- * Description: Contact page with address and map link, opening hours, phone and e-mail, company details and frequently asked questions.
+ * Description: Contact page with address and map link, opening hours, phone, company details and frequently asked questions.
  *
  * @package Witryna
  */
@@ -21,11 +21,11 @@ $witryna_info = witryna_store_info();
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"fontSize":"display"} -->
-<h1 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'Zadzwoń, napisz albo wpadnij', 'witryna' ); ?></h1>
+<h1 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'Zadzwoń albo wpadnij', 'witryna' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"witryna-soft","fontSize":"large"} -->
-<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Pytanie o sprzęt, zamówienie albo serwis? Najszybciej złapiesz nas telefonicznie w godzinach otwarcia sklepu.', 'witryna' ); ?></p>
+<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Pytanie o sprzęt, zamówienie albo serwis? Zadzwoń w godzinach otwarcia sklepu. Kontakt z nami jest tylko telefoniczny.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

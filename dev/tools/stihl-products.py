@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Downloads the STIHL products sold by Klinika Trawnika from stihl.pl.
+"""Downloads the STIHL products sold by KLINIKA TRAWNIKA from stihl.pl.
 
 The old store website links to these stihl.pl categories. The script reads
 them through the same JSON API the stihl.pl pages use and writes

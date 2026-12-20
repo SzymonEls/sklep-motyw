@@ -6,16 +6,23 @@ Motyw blokowy (Full Site Editing) dla WordPress 7.0+ i WooCommerce 10+
 Katalog główny repozytorium **jest motywem** (`style.css`, `theme.json`, `templates/`…),
 więc można go instalować bezpośrednio z GitHuba.
 
-## Klinika Trawnika
+## KLINIKA TRAWNIKA
 
-Od wersji 1.2.0 motyw jest dopasowany do sklepu Klinika Trawnika (dealer STIHL, Czernica):
+Od wersji 1.2.0 motyw jest dopasowany do sklepu KLINIKA TRAWNIKA (dealer STIHL, Czernica):
 grafitowo-pomarańczowa paleta, ostrzejsze rogi, pasek z adresem, godzinami, telefonem i TikTokiem.
 
 - **Dane sklepu** (telefon, e-mail, adres, NIP, godziny, TikTok, link do opinii Google) są w jednym
   miejscu: `inc/klinika.php` → `witryna_store_info()`. Można je też nadpisać filtrem `witryna_store_info`.
 - **Strony** dostają gotowy układ automatycznie po slugu (szablony `templates/page-{slug}.html`):
   `serwis`, `kontakt`, `opinie`, `social-media`, `o-firmie`. Wystarczy utworzyć pustą stronę o takim
-  adresie. Treść wpisana w edytorze pojawia się pod gotowym układem (np. formularz zgłoszenia serwisu).
+  adresie. Treść wpisana w edytorze pojawia się pod gotowym układem (np. dodatkowa informacja).
+- **Kontakt tylko telefoniczny, bez odbioru i dowozu sprzętu**: strony podają tylko telefon (e-mail
+  zostaje w `witryna_store_info()` do regulaminu i spraw formalnych). Teksty serwisu mówią, że sprzęt
+  trzeba przywieźć do sklepu i odebrać w nim po naprawie.
+- **Płatność przy odbiorze tylko za sprzęt na stanie** (od 1.3.2): metoda „Płatność przy odbiorze”
+  (`cod`) znika z kasy, gdy w koszyku jest produkt bez stanu albo „na zamówienie” (także gdy ilość
+  przekracza stan magazynowy). Wtedy zostaje PayU. Karta produktu podaje: kurier, paczkomat lub odbiór osobisty,
+  PayU albo płatność przy odbiorze za sprzęt dostępny od ręki, 14 dni na zwrot.
 - **Opinie**: blok `witryna/reviews` (strona główna i /opinie) pokazuje opinie z Google (wyświetla je
   sam Google, patrz niżej) i zatwierdzone opinie produktów z WooCommerce, od najnowszych, z każdą
   oceną, nigdy przykładowe. Na /opinie jest też informacja, czy i jak opinie są weryfikowane.
@@ -27,6 +34,18 @@ grafitowo-pomarańczowa paleta, ostrzejsze rogi, pasek z adresem, godzinami, tel
   na całą szerokość). Najlepiej poziome, co najmniej 1920 px szerokości. Bez zdjęcia zakładka
   wygląda jak dotąd. Zdjęcie strony głównej wybrane przed wersją 1.2.5 zostaje.
 - Nowe ikony: `shield`, `wrench`, `store`, `clock`, `pin`, `star` (`npm run icons`).
+- **Kategorie i filtry jak na Allegro** (od 1.3.0): „Sklep” w menu to zwykły link do sklepu, bez
+  rozwijanej listy. Po lewej stronie sklepu jest lista kategorii z liczbą produktów: w sklepie
+  kategorie główne, na stronie kategorii jej podkategorie (kategoria bez podkategorii pokazuje
+  sąsiednie, z zaznaczoną otwartą) i link „Wszystkie kategorie”. Kliknięcie otwiera stronę
+  kategorii (`blocks/shop-categories`, `inc/shop-categories.php`). Pod ceną są filtry atrybutów tej
+  kategorii: atrybut pojawia się, gdy produkty kategorii mają co najmniej dwie różne jego wartości
+  (np. Zasilanie, Długość prowadnicy przy pilarkach), a wartości liczbowe są ułożone według liczby.
+  Strona sklepu nie ma filtrów atrybutów, a wyniki wyszukiwania zostawiają pola wyboru kategorii,
+  żeby nie zgubić szukanej frazy. Na telefonie kategorie i filtry są pod przyciskiem „Filtrowanie
+  produktów”. Filtrować można tylko atrybuty globalne (*Produkty → Atrybuty*), takie jak tworzy
+  `dev/tools/wc-import.py`. Liczby produktów są liczone raz i odświeżają się po zmianie produktu
+  lub kategorii.
 
 ## Opinie Google
 
@@ -75,31 +94,29 @@ Przed pierwszym uruchomieniem na działającym sklepie zrób kopię zapasową ba
 hostingu).
 
 - tworzy brakujące strony (Strona główna, Blog, Serwis, Opinie, Social media, O firmie, Kontakt,
-  Regulamin), ustawia stronę główną i blog, menu „Menu główne” (Sklep z kategoriami, które mają
-  produkty, i strony), nazwę i opis witryny, adres sklepu, opinie tylko od zweryfikowanych klientów
+  Regulamin), ustawia stronę główną i blog, menu „Menu główne” (Sklep i strony; „Sklep” to zwykły
+  link, bez rozwijanej listy kategorii), nazwę i opis witryny, adres sklepu, opinie tylko od zweryfikowanych klientów
   oraz polskie tytuły stron WooCommerce,
 - domyślnie zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące
-  się od podglądu: istniejąca strona (także szkic lub strona w koszu), własne menu (do „Menu
-  główne” dopisywane są tylko brakujące kategorie), własna nazwa witryny i wpisany adres zostają
+  się od podglądu: istniejąca strona (także szkic lub strona w koszu), własne menu, własna nazwa witryny i wpisany adres zostają
   bez zmian; tytuły stron WooCommerce i ustawienia opinii są zaznaczone, gdy różnią się od
   podglądu, a nie zostały zmienione ręcznie – sprawdź je przed kliknięciem; poradniki z podglądu
   i przeniesienie przykładowych treści WordPressa do kosza trzeba zaznaczyć samemu,
 - strona „Regulamin” powstaje jako szkic z tymczasowym tekstem – wklej regulamin, opublikuj stronę
   i wybierz ją w WooCommerce → Ustawienia → Zaawansowane,
-- gdy menu „Menu główne” już jest, krok menu porównuje podmenu „Sklep” z kategoriami, które mają
-  produkty, i dopisuje brakujące (np. kategorie, w których produkty pojawiły się po imporcie) –
-  w kolejności alfabetycznej, bez zmieniania reszty menu i linków dodanych ręcznie,
+- gdy menu „Menu główne” już jest i „Sklep” rozwija w nim listę kategorii (menu z wersji przed
+  1.3.0), krok menu jest zaznaczony i zamienia „Sklep” na zwykły link do sklepu; reszta menu
+  zostaje bez zmian,
 - menu najlepiej tworzyć po ustawieniu bezpośrednich odnośników na „Nazwa wpisu” – przy „Prosty”
   ten krok nie jest zaznaczony,
 - nigdy nie zmienia produktów, kategorii, płatności (PayU), wysyłki, trybu „Wkrótce dostępny”
   ani bezpośrednich odnośników – tylko o nich przypomina.
 
 Po kliknięciu **Zastosuj zaznaczone** ekran pokazuje wynik z linkami. Narzędzie można uruchomić
-ponownie: to, co jest gotowe, zostaje bez zmian, a podmenu „Sklep” uzupełnia się o kategorie, które
-dostały produkty później. Dopóki brakuje stron z gotowym układem lub menu, na Kokpicie i ekranie
+ponownie: to, co jest gotowe, zostaje bez zmian. Dopóki brakuje stron z gotowym układem lub menu, na Kokpicie i ekranie
 Motywy widać przypomnienie (można je ukryć). Strony, menu i ustawienia są zdefiniowane
 w `inc/store-setup.php` i z tych samych funkcji korzysta `dev/demo/setup.php`, więc podgląd i sklep
-się nie rozjadą (w podglądzie kategorie w menu są w kolejności katalogu, w sklepie alfabetycznie).
+się nie rozjadą.
 
 ## Co zawiera
 - `theme.json` z paletą, płynną typografią, odstępami i zaokrągleniami; 5 wariantów stylu
@@ -134,7 +151,8 @@ Trawnika z produktami STIHL (kilka minut). Strona demo jest przechowywana w `nod
 Produkty pochodzą z `dev/demo/stihl-products.json` (kategorie stihl.pl, do których linkuje stara
 strona sklepu). Domyślnie importowanych jest do 6 produktów na kategorię, wszystkie:
 `WITRYNA_DEMO_ALL=1 npm run reset`. Zdjęcia są pobierane ze stihl.pl przy instalacji,
-ceny to ceny katalogowe STIHL bez promocji. Odświeżenie danych ze stihl.pl:
+ceny to ceny katalogowe STIHL bez promocji. Atrybuty (np. Zasilanie, Waga) są globalne, jak w sklepie po imporcie,
+więc w podglądzie widać filtry każdej kategorii. Odświeżenie danych ze stihl.pl:
 ```bash
 python3 dev/tools/stihl-products.py           # ok. 10 minut, 1 zapytanie na sekundę
 python3 dev/tools/stihl-products.py --images  # tylko ponowne sprawdzenie zdjęć promocyjnych

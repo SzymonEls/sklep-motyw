@@ -148,6 +148,8 @@ function witryna_product_card_image( $content, $block, $instance ) {
 		return $content;
 	}
 
+	$content = witryna_product_card_image_priority( $content, ! empty( $instance->context['query']['inherit'] ) );
+
 	$badges = '';
 	if ( ! $product->is_in_stock() ) {
 		$badges .= '<span class="witryna-badge witryna-badge--soldout">' . esc_html__( 'Sold out', 'witryna' ) . '</span>';
@@ -189,11 +191,13 @@ function witryna_product_card_image( $content, $block, $instance ) {
 		'large',
 		false,
 		array(
-			'class'       => 'witryna-hover-image',
-			'alt'         => '',
-			'aria-hidden' => 'true',
-			'loading'     => 'lazy',
-			'decoding'    => 'async',
+			'class'         => 'witryna-hover-image',
+			'alt'           => '',
+			'aria-hidden'   => 'true',
+			'loading'       => 'lazy',
+			'decoding'      => 'async',
+			// Only shown on hover: never compete with the visible product photos.
+			'fetchpriority' => 'low',
 		)
 	);
 
@@ -206,6 +210,50 @@ function witryna_product_card_image( $content, $block, $instance ) {
 	return $count ? $updated : $content;
 }
 add_filter( 'render_block_woocommerce/product-image', 'witryna_product_card_image', 10, 3 );
+
+/**
+ * Loads the photos of the first row of the shop grid right away.
+ *
+ * WooCommerce marks every card photo as lazy, so the browser waits for the
+ * layout before it even asks for the photos in view, and the products appear
+ * late. In the main shop, category and search grid the first cards load
+ * eagerly (the first one with high priority) and get real sizes, because the
+ * "auto" size only works for lazy images. Other product lists, e.g. on the
+ * home page, stay lazy.
+ *
+ * @param string $content Rendered product image block.
+ * @param bool   $main    Whether the card belongs to the main (inherited) query.
+ * @return string
+ */
+function witryna_product_card_image_priority( $content, $main ) {
+	static $seen = 0;
+
+	/**
+	 * Filters how many cards of the main shop grid load their photo eagerly.
+	 *
+	 * @param int $count Number of cards. Default 3, one row on a computer.
+	 */
+	$eager = (int) apply_filters( 'witryna_eager_product_images', 3 );
+
+	if ( ! $main || $seen >= $eager ) {
+		return $content;
+	}
+
+	$priority = 0 === $seen ? ' fetchpriority="high"' : '';
+	++$seen;
+
+	return (string) preg_replace_callback(
+		'/<img\b[^>]*>/i',
+		static function ( $match ) use ( $priority ) {
+			$img = preg_replace( '/\s(?:loading|fetchpriority)="[^"]*"/i', '', $match[0] );
+			$img = preg_replace( '/\ssizes="[^"]*"/i', ' sizes="(max-width: 599px) 50vw, 360px"', $img );
+
+			return preg_replace( '/^<img\b/i', '<img loading="eager"' . $priority, $img );
+		},
+		$content,
+		1
+	);
+}
 
 /**
  * Uses a lighter separator in breadcrumbs.
@@ -257,3 +305,49 @@ function witryna_account_order_status( $order ) {
 	);
 }
 add_action( 'woocommerce_my_account_my_orders_column_order-status', 'witryna_account_order_status' );
+
+/**
+ * Offers "Płatność przy odbiorze" (cash on delivery) only for items in stock.
+ *
+ * The store takes payment on collection only for equipment it has on the
+ * shelf. When the cart, or the order being paid again, holds a product that is
+ * out of stock or on backorder (also when the quantity exceeds the managed
+ * stock), the cod gateway is hidden and the customer pays through PayU. The
+ * Store API checks the same list, so the block checkout follows it.
+ *
+ * @param WC_Payment_Gateway[] $gateways Available gateways, keyed by id.
+ * @return WC_Payment_Gateway[]
+ */
+function witryna_cod_only_in_stock( $gateways ) {
+	if ( ! isset( $gateways['cod'] ) || ! function_exists( 'WC' ) ) {
+		return $gateways;
+	}
+
+	$items = array();
+
+	if ( is_wc_endpoint_url( 'order-pay' ) ) {
+		$order = wc_get_order( absint( get_query_var( 'order-pay' ) ) );
+		if ( $order ) {
+			foreach ( $order->get_items() as $item ) {
+				$items[] = array( $item->get_product(), 0 );
+			}
+		}
+	} elseif ( WC()->cart ) {
+		foreach ( WC()->cart->get_cart() as $item ) {
+			$items[] = array( $item['data'], (int) $item['quantity'] );
+		}
+	}
+
+	foreach ( $items as list( $product, $quantity ) ) {
+		if ( ! $product instanceof WC_Product ) {
+			continue;
+		}
+		if ( ! $product->is_in_stock() || $product->is_on_backorder( $quantity ) ) {
+			unset( $gateways['cod'] );
+			break;
+		}
+	}
+
+	return $gateways;
+}
+add_filter( 'woocommerce_available_payment_gateways', 'witryna_cod_only_in_stock' );

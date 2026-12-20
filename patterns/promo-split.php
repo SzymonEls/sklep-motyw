@@ -19,10 +19,10 @@ $witryna_services = array(
 );
 
 $witryna_steps = array(
-	array( __( 'Zgłoś sprzęt', 'witryna' ), __( 'Zadzwoń albo wypełnij formularz na stronie serwisu.', 'witryna' ) ),
-	array( __( 'Przywieź lub umów odbiór', 'witryna' ), __( 'W okolicy Czernicy możemy odebrać sprzęt od Ciebie.', 'witryna' ) ),
+	array( __( 'Zadzwoń', 'witryna' ), __( 'Powiedz, jaki to sprzęt i co mu dolega.', 'witryna' ) ),
+	array( __( 'Przywieź sprzęt', 'witryna' ), __( 'Przywieź go do sklepu w Czernicy w godzinach otwarcia. Nie odbieramy sprzętu od klientów.', 'witryna' ) ),
 	array( __( 'Wycena przed naprawą', 'witryna' ), __( 'Po diagnozie dzwonimy z ceną. Naprawiamy po Twojej zgodzie.', 'witryna' ) ),
-	array( __( 'Odbierz sprawny sprzęt', 'witryna' ), __( 'Gotowy do pracy, sprawdzony na miejscu.', 'witryna' ) ),
+	array( __( 'Odbierz sprawny sprzęt', 'witryna' ), __( 'Gdy będzie gotowy, zadzwonimy. Odbierasz go w sklepie, nie odwozimy sprzętu.', 'witryna' ) ),
 );
 ?>
 <!-- wp:group {"align":"full","className":"witryna-service-promo","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->

@@ -25,7 +25,7 @@ $witryna_google = witryna_google_review_url();
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"witryna-soft","fontSize":"large"} -->
-<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Tu znajdziesz opinie o Klinice Trawnika z Google i z naszego sklepu internetowego. Kupiłeś u nas sprzęt albo oddałeś go do serwisu? Daj znać, jak było.', 'witryna' ); ?></p>
+<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Tu znajdziesz opinie o sklepie KLINIKA TRAWNIKA z Google i z naszego sklepu internetowego. Kupiłeś u nas sprzęt albo oddałeś go do serwisu? Daj znać, jak było.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <?php if ( $witryna_google ) : ?>

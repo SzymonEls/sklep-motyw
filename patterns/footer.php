@@ -71,7 +71,7 @@ $witryna_info    = witryna_store_info();
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size"><?php echo esc_html( $witryna_info['company'] ); ?><br><?php echo esc_html( witryna_store_address() ); ?><br><a href="tel:<?php echo esc_attr( $witryna_info['phone_href'] ); ?>"><?php echo esc_html( $witryna_info['phone'] ); ?></a><br><a href="mailto:<?php echo esc_attr( antispambot( $witryna_info['email'] ) ); ?>"><?php echo esc_html( antispambot( $witryna_info['email'] ) ); ?></a></p>
+<p class="has-small-font-size"><?php echo esc_html( $witryna_info['company'] ); ?><br><?php echo esc_html( witryna_store_address() ); ?><br><a href="tel:<?php echo esc_attr( $witryna_info['phone_href'] ); ?>"><?php echo esc_html( $witryna_info['phone'] ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"witryna-soft","fontSize":"small"} -->

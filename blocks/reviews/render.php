@@ -50,7 +50,7 @@ $witryna_wrapper = get_block_wrapper_attributes( array( 'class' => 'witryna-revi
 		<div class="witryna-greviews"
 			<?php if ( $witryna_active && $witryna_embed ) : ?>
 			data-embed="<?php echo esc_url( $witryna_embed ); ?>"
-			data-map-title="<?php esc_attr_e( "Klinika Trawnika w Mapach Google: ocena i opinie", "witryna" ); ?>"
+			data-map-title="<?php esc_attr_e( "KLINIKA TRAWNIKA w Mapach Google: ocena i opinie", "witryna" ); ?>"
 			data-autoload="<?php echo $witryna_google['autoload'] ? '1' : '0'; ?>"
 			<?php endif; ?>
 			<?php if ( $witryna_has_key && ! $witryna_editor ) : ?>

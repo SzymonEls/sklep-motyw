@@ -64,15 +64,15 @@ $witryna_info = witryna_store_info();
 <div class="wp-block-group is-style-card"><!-- wp:icon {"icon":"witryna/phone","className":"witryna-usp__icon","style":{"dimensions":{"width":"28px"}}} /-->
 
 <!-- wp:heading {"level":3,"fontSize":"large"} -->
-<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Telefon i e-mail', 'witryna' ); ?></h3>
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Telefon', 'witryna' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="tel:<?php echo esc_attr( $witryna_info['phone_href'] ); ?>"><?php echo esc_html( $witryna_info['phone'] ); ?></a><br><a href="mailto:<?php echo esc_attr( antispambot( $witryna_info['email'] ) ); ?>"><?php echo esc_html( antispambot( $witryna_info['email'] ) ); ?></a></p>
+<p><a href="tel:<?php echo esc_attr( $witryna_info['phone_href'] ); ?>"><?php echo esc_html( $witryna_info['phone'] ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size"><?php esc_html_e( 'W godzinach otwarcia najszybciej złapiesz nas telefonicznie.', 'witryna' ); ?></p>
+<p class="has-muted-color has-text-color has-small-font-size"><?php esc_html_e( 'Kontakt tylko telefoniczny, w godzinach otwarcia sklepu.', 'witryna' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

@@ -255,8 +255,8 @@ T = {
     'Choose courier delivery, a parcel locker or in-store pickup at checkout.': 'Przy zamówieniu wybierzesz kuriera, paczkomat lub odbiór osobisty w salonie.',
     'You can return the product within 30 days without giving a reason.': 'Produkt możesz zwrócić w ciągu 30 dni bez podawania przyczyny.',
     ('Pattern title', 'Product filters'): 'Filtry produktów',
-    ('Pattern description', 'Category, price, attribute, rating and stock filters. On small screens they open in a drawer.'):
-        'Filtry kategorii, ceny, atrybutów, oceny i dostępności. Na małych ekranach otwierają się w szufladzie.',
+    ('Pattern description', 'Category links (as on Allegro), price, the attributes of the open category, rating and stock filters. On small screens they open in a drawer.'):
+        'Linki do kategorii (jak na Allegro), filtry ceny, atrybutów otwartej kategorii, oceny i dostępności. Na małych ekranach otwierają się w szufladzie.',
     'Filters': 'Filtry',
     'Clear filters': 'Wyczyść filtry',
     'Category': 'Kategoria',

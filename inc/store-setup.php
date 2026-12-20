@@ -80,7 +80,7 @@ function witryna_setup_template_pages() {
 function witryna_setup_site_options() {
 	return array(
 		'identity' => array(
-			'blogname'        => 'Klinika Trawnika',
+			'blogname'        => 'KLINIKA TRAWNIKA',
 			'blogdescription' => 'Autoryzowany dealer STIHL – sklep i serwis',
 		),
 		'address'  => array(
@@ -471,86 +471,6 @@ function witryna_setup_find_navigation_ref( $blocks ) {
 }
 
 /**
- * Returns the top-level product categories that have products, by name.
- *
- * The default category ("Bez kategorii") is left out. The order is
- * alphabetical: sorting by the drag-and-drop order of WooCommerce needs an
- * "order" value that categories created by an import may not have.
- * dev/demo/setup.php passes the order of its catalog instead.
- *
- * @param int[] $order Optional category IDs in the wanted order. Categories
- *                     not listed follow, by name.
- * @return WP_Term[]
- */
-function witryna_setup_menu_categories( $order = array() ) {
-	if ( ! taxonomy_exists( 'product_cat' ) ) {
-		return array();
-	}
-
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'product_cat',
-			'parent'     => 0,
-			'hide_empty' => false,
-			'orderby'    => 'name',
-			'order'      => 'ASC',
-			'exclude'    => array( (int) get_option( 'default_product_cat', 0 ) ),
-		)
-	);
-
-	if ( is_wp_error( $terms ) ) {
-		return array();
-	}
-
-	$by_id = array();
-	foreach ( $terms as $term ) {
-		if ( ! in_array( $term->slug, array( 'uncategorized', 'bez-kategorii' ), true ) && witryna_setup_category_has_products( $term ) ) {
-			$by_id[ (int) $term->term_id ] = $term;
-		}
-	}
-
-	$sorted = array();
-	foreach ( array_map( 'intval', (array) $order ) as $id ) {
-		if ( isset( $by_id[ $id ] ) ) {
-			$sorted[] = $by_id[ $id ];
-			unset( $by_id[ $id ] );
-		}
-	}
-
-	return array_merge( $sorted, array_values( $by_id ) );
-}
-
-/**
- * Tells whether a product category or one of its subcategories has a published product.
- *
- * Term counts are not trusted: imports may switch recounting off.
- *
- * @param WP_Term $term Product category.
- * @return bool
- */
-function witryna_setup_category_has_products( $term ) {
-	$products = get_posts(
-		array(
-			'post_type'      => 'product',
-			'post_status'    => 'publish',
-			'fields'         => 'ids',
-			'posts_per_page' => 1,
-			'no_found_rows'  => true,
-			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-				array(
-					'taxonomy'         => 'product_cat',
-					'field'            => 'term_id',
-					'terms'            => (int) $term->term_id,
-					'include_children' => true,
-				),
-			),
-		)
-	);
-
-	return ! empty( $products );
-}
-
-/**
  * Returns the ID of the published WooCommerce shop page.
  *
  * @return int 0 when WooCommerce is off or the shop page is not published.
@@ -562,62 +482,39 @@ function witryna_setup_shop_page_id() {
 }
 
 /**
- * Returns the attributes of a menu link to a product category.
+ * Returns the attributes of the "Sklep" menu link: a plain link to the shop page.
  *
- * Used when the menu is created and when categories are added to it later,
- * so both links look the same.
- *
- * @param WP_Term $term Product category.
- * @return array|null Null when the category has no address.
+ * @param int $shop_id Shop page ID, see witryna_setup_shop_page_id().
+ * @return array
  */
-function witryna_setup_category_link_attrs( $term ) {
-	$url = get_term_link( $term );
-	if ( is_wp_error( $url ) ) {
-		return null;
-	}
-
+function witryna_setup_shop_link_attrs( $shop_id ) {
 	return array(
-		'label' => esc_html( $term->name ),
-		'type'  => 'product_cat',
-		'id'    => (int) $term->term_id,
-		'url'   => esc_url_raw( $url ),
-		'kind'  => 'taxonomy',
+		'label' => 'Sklep',
+		'type'  => 'page',
+		'id'    => (int) $shop_id,
+		'url'   => esc_url_raw( get_permalink( $shop_id ) ),
+		'kind'  => 'post-type',
 	);
 }
 
 /**
  * Returns the block markup of the main menu, the same as in the preview.
  *
- * "Sklep" opens a submenu with the top-level product categories, followed by
- * the pages with their own layout. Pages that do not exist are left out.
- * Block attributes are encoded by get_comment_delimited_block_content()
- * (wp_json_encode), so quotes or ampersands in names cannot break the markup.
+ * "Sklep" is a plain link to the shop (no list of categories: the shop
+ * shows them), followed by the pages with their own layout. Pages that do
+ * not exist are left out. Block attributes are encoded by
+ * get_comment_delimited_block_content() (wp_json_encode), so quotes or
+ * ampersands in names cannot break the markup.
  *
- * @param array<string, int> $page_ids       Slug => page ID, see witryna_setup_page_ids().
- * @param int[]              $category_order Optional order of the categories, see witryna_setup_menu_categories().
+ * @param array<string, int> $page_ids Slug => page ID, see witryna_setup_page_ids().
  * @return string
  */
-function witryna_setup_menu_markup( $page_ids, $category_order = array() ) {
+function witryna_setup_menu_markup( $page_ids ) {
 	$markup  = '';
 	$shop_id = witryna_setup_shop_page_id();
 
 	if ( $shop_id ) {
-		$links = '';
-		foreach ( witryna_setup_menu_categories( $category_order ) as $term ) {
-			$attrs = witryna_setup_category_link_attrs( $term );
-			if ( $attrs ) {
-				$links .= get_comment_delimited_block_content( 'core/navigation-link', $attrs, '' );
-			}
-		}
-		$markup .= get_comment_delimited_block_content(
-			'core/navigation-submenu',
-			array(
-				'label' => 'Sklep',
-				'url'   => esc_url_raw( get_permalink( $shop_id ) ),
-				'kind'  => 'custom',
-			),
-			$links
-		);
+		$markup .= get_comment_delimited_block_content( 'core/navigation-link', witryna_setup_shop_link_attrs( $shop_id ), '' );
 	}
 
 	$pages = witryna_setup_pages();
@@ -685,26 +582,6 @@ function witryna_setup_block_label( $block ) {
 }
 
 /**
- * Compares two names in Polish alphabetical order (Ł after L, Ś after S).
- *
- * @param string $a First name.
- * @param string $b Second name.
- * @return int Less than 0 when $a comes first, more than 0 when $b does.
- */
-function witryna_setup_compare_names( $a, $b ) {
-	static $collator = null;
-
-	if ( null === $collator && class_exists( 'Collator' ) ) {
-		$collator = new Collator( 'pl_PL' );
-	}
-	if ( $collator ) {
-		return (int) $collator->compare( $a, $b );
-	}
-
-	return strcasecmp( remove_accents( $a ), remove_accents( $b ) );
-}
-
-/**
  * Returns the position of the "Sklep" submenu among the top-level menu items.
  *
  * The submenu is found by the shop page (ID or address) or by its label,
@@ -739,124 +616,25 @@ function witryna_setup_find_shop_submenu( $blocks ) {
 }
 
 /**
- * Tells whether a submenu already links to a product category.
+ * Turns the "Sklep" submenu into a plain link to the same place.
  *
- * Only the direct items of the submenu are checked.
- *
- * @param array   $submenu Parsed submenu block.
- * @param WP_Term $term    Product category.
- * @return bool
- */
-function witryna_setup_submenu_has_category( $submenu, $term ) {
-	$url = get_term_link( $term );
-	$url = is_wp_error( $url ) ? '' : witryna_setup_normalize_url( $url );
-
-	foreach ( $submenu['innerBlocks'] as $block ) {
-		if ( ! in_array( $block['blockName'], array( 'core/navigation-link', 'core/navigation-submenu' ), true ) ) {
-			continue;
-		}
-		$attrs = $block['attrs'];
-		if ( isset( $attrs['kind'], $attrs['type'], $attrs['id'] ) && 'taxonomy' === $attrs['kind'] && 'product_cat' === $attrs['type'] && (int) $attrs['id'] === (int) $term->term_id ) {
-			return true;
-		}
-		if ( '' !== $url && ! empty( $attrs['url'] ) && witryna_setup_normalize_url( $attrs['url'] ) === $url ) {
-			return true;
-		}
-	}
-
-	return false;
-}
-
-/**
- * Returns the categories with products that the "Sklep" submenu lacks.
- *
- * @param WP_Post $menu Navigation menu.
- * @return array{blocks: array[], submenu: int|null, missing: WP_Term[]}
- *               Parsed blocks, position of the submenu (null when there is
- *               none) and the missing categories, by name.
- */
-function witryna_setup_menu_missing_categories( $menu ) {
-	$blocks  = parse_blocks( $menu->post_content );
-	$submenu = witryna_setup_find_shop_submenu( $blocks );
-	$missing = array();
-
-	if ( null !== $submenu ) {
-		foreach ( witryna_setup_menu_categories() as $term ) {
-			if ( witryna_setup_category_link_attrs( $term ) && ! witryna_setup_submenu_has_category( $blocks[ $submenu ], $term ) ) {
-				$missing[] = $term;
-			}
-		}
-		// The database may sort "Ł" after "Z".
-		usort(
-			$missing,
-			static function ( $a, $b ) {
-				return witryna_setup_compare_names( html_entity_decode( $a->name, ENT_QUOTES, 'UTF-8' ), html_entity_decode( $b->name, ENT_QUOTES, 'UTF-8' ) );
-			}
-		);
-	}
-
-	return array(
-		'blocks'  => $blocks,
-		'submenu' => $submenu,
-		'missing' => $missing,
-	);
-}
-
-/**
- * Adds a link to a product category to a submenu, keeping the name order.
- *
- * The link goes before the first category link whose name comes after it,
- * else right after the last category link, else at the end. Other items
- * are kept as they are.
+ * The list under it (product categories and anything added by hand) is
+ * dropped. The label, address and other settings of the item are kept.
  *
  * @param array $submenu Parsed submenu block.
- * @param array $attrs   Link attributes, see witryna_setup_category_link_attrs().
- * @return array The submenu.
+ * @return array Parsed link block.
  */
-function witryna_setup_insert_category_link( $submenu, $attrs ) {
-	$label    = html_entity_decode( $attrs['label'], ENT_QUOTES, 'UTF-8' );
-	$position = null;
-	$last     = null;
+function witryna_setup_submenu_to_link( $submenu ) {
+	$attrs = $submenu['attrs'];
+	unset( $attrs['isTopLevelItem'] );
 
-	foreach ( $submenu['innerBlocks'] as $i => $block ) {
-		if ( ! isset( $block['attrs']['type'] ) || 'product_cat' !== $block['attrs']['type'] ) {
-			continue;
-		}
-		if ( witryna_setup_compare_names( witryna_setup_block_label( $block ), $label ) > 0 ) {
-			$position = $i;
-			break;
-		}
-		$last = $i;
-	}
-	if ( null === $position ) {
-		$position = null === $last ? count( $submenu['innerBlocks'] ) : $last + 1;
-	}
-
-	// innerContent has one null per inner block, in the same order.
-	$nulls = array_keys( $submenu['innerContent'], null, true );
-	if ( isset( $nulls[ $position ] ) ) {
-		$content_position = $nulls[ $position ];
-	} else {
-		$content_position = $nulls ? end( $nulls ) + 1 : count( $submenu['innerContent'] );
-	}
-
-	array_splice(
-		$submenu['innerBlocks'],
-		$position,
-		0,
-		array(
-			array(
-				'blockName'    => 'core/navigation-link',
-				'attrs'        => $attrs,
-				'innerBlocks'  => array(),
-				'innerHTML'    => '',
-				'innerContent' => array(),
-			),
-		)
+	return array(
+		'blockName'    => 'core/navigation-link',
+		'attrs'        => $attrs,
+		'innerBlocks'  => array(),
+		'innerHTML'    => '',
+		'innerContent' => array(),
 	);
-	array_splice( $submenu['innerContent'], $content_position, 0, array( null ) );
-
-	return $submenu;
 }
 
 /**
@@ -1368,17 +1146,15 @@ function witryna_setup_header_ref_hint( $ref, $menu ) {
 }
 
 /**
- * Creates the main menu of the preview, or completes it if it exists.
+ * Creates the main menu of the preview, or updates it if it exists.
  *
  * The new menu is the newest one, so the header shows it straight away
  * (unless a menu was chosen in the header in the Site Editor). When the
  * menu exists, see witryna_setup_complete_menu().
  *
- * @param int[] $category_order Optional order of the categories, see witryna_setup_menu_categories().
- *                              Not used when the menu exists.
  * @return array Result.
  */
-function witryna_setup_apply_menu( $category_order = array() ) {
+function witryna_setup_apply_menu() {
 	$ref      = witryna_setup_header_menu_ref();
 	$existing = witryna_setup_find_menu();
 	if ( $existing ) {
@@ -1386,7 +1162,7 @@ function witryna_setup_apply_menu( $category_order = array() ) {
 	}
 
 	$page_ids = witryna_setup_page_ids();
-	$markup   = witryna_setup_menu_markup( $page_ids, $category_order );
+	$markup   = witryna_setup_menu_markup( $page_ids );
 
 	if ( '' === $markup ) {
 		return witryna_setup_result( 'menu', 'skipped', __( 'Nie utworzono menu: nie ma sklepu ani stron, do których mogłoby prowadzić.', 'witryna' ) );
@@ -1437,35 +1213,28 @@ function witryna_setup_apply_menu( $category_order = array() ) {
 }
 
 /**
- * Adds to the "Sklep" submenu the categories that got products later.
+ * Turns "Sklep" in an existing main menu into a plain link to the shop.
  *
- * Only links to missing categories are added. Everything else in the menu,
- * also links added by hand, stays as it is.
+ * Menus made by versions before 1.3.0 open a list of product categories
+ * under "Sklep". The shop shows the categories itself, so the list is
+ * dropped. Everything else in the menu stays as it is.
  *
  * @param WP_Post $menu The main menu.
  * @param int     $ref  ID of the menu chosen in the header, see witryna_setup_header_menu_ref().
  * @return array Result.
  */
 function witryna_setup_complete_menu( $menu, $ref ) {
-	$hint  = $ref && (int) $menu->ID !== $ref ? ' ' . witryna_setup_header_ref_hint( $ref, $menu->post_title ) : '';
-	$links = witryna_setup_menu_links( $menu->ID );
-	$state = witryna_setup_menu_missing_categories( $menu );
+	$hint    = $ref && (int) $menu->ID !== $ref ? ' ' . witryna_setup_header_ref_hint( $ref, $menu->post_title ) : '';
+	$links   = witryna_setup_menu_links( $menu->ID );
+	$blocks  = parse_blocks( $menu->post_content );
+	$submenu = witryna_setup_find_shop_submenu( $blocks );
 
-	if ( null === $state['submenu'] ) {
-		/* translators: %s: menu name. */
-		return witryna_setup_result( 'menu', 'skipped', sprintf( __( 'Menu „%s” już istnieje, ale nie ma w nim podmenu „Sklep”. Kategorie sklepu dodaj do menu w Edytorze.', 'witryna' ), $menu->post_title ) . $hint, $links );
-	}
-
-	if ( ! $state['missing'] ) {
+	if ( null === $submenu ) {
 		/* translators: %s: menu name. */
 		return witryna_setup_result( 'menu', 'skipped', sprintf( __( 'Menu „%s” już istnieje.', 'witryna' ), $menu->post_title ) . $hint, $links );
 	}
 
-	$blocks  = $state['blocks'];
-	$submenu = $state['submenu'];
-	foreach ( $state['missing'] as $term ) {
-		$blocks[ $submenu ] = witryna_setup_insert_category_link( $blocks[ $submenu ], witryna_setup_category_link_attrs( $term ) );
-	}
+	$blocks[ $submenu ] = witryna_setup_submenu_to_link( $blocks[ $submenu ] );
 
 	$id = wp_update_post(
 		wp_slash(
@@ -1479,13 +1248,11 @@ function witryna_setup_complete_menu( $menu, $ref ) {
 
 	if ( is_wp_error( $id ) ) {
 		/* translators: %s: error message. */
-		return witryna_setup_result( 'menu', 'error', sprintf( __( 'Nie udało się uzupełnić menu: %s', 'witryna' ), $id->get_error_message() ), $links );
+		return witryna_setup_result( 'menu', 'error', sprintf( __( 'Nie udało się zmienić menu: %s', 'witryna' ), $id->get_error_message() ), $links );
 	}
 
-	$names = html_entity_decode( implode( ', ', wp_list_pluck( $state['missing'], 'name' ) ), ENT_QUOTES, 'UTF-8' );
-
-	/* translators: %s: list of product categories. */
-	return witryna_setup_result( 'menu', 'updated', sprintf( __( 'Dopisano do podmenu „Sklep” kategorie: %s.', 'witryna' ), $names ) . $hint, $links );
+	/* translators: %s: menu name. */
+	return witryna_setup_result( 'menu', 'updated', sprintf( __( 'W menu „%s” „Sklep” jest teraz zwykłym linkiem do sklepu, bez rozwijanej listy kategorii.', 'witryna' ), $menu->post_title ) . $hint, $links );
 }
 
 /**
@@ -1882,19 +1649,14 @@ function witryna_setup_menu_row() {
 	$ref         = witryna_setup_header_menu_ref();
 	$header      = $ref ? get_post( $ref ) : ( $navigations ? $navigations[0] : null );
 	$existing    = witryna_setup_find_menu();
-	$categories  = $existing ? array() : wp_list_pluck( witryna_setup_menu_categories(), 'name' );
-	$completion  = $existing ? witryna_setup_menu_missing_categories( $existing ) : null;
+	$submenu     = $existing ? witryna_setup_find_shop_submenu( parse_blocks( $existing->post_content ) ) : null;
 
 	$row = array(
 		'section' => 'home',
 		'id'      => 'menu',
 		'label'   => witryna_setup_step_label( 'menu' ),
-		'action'  => sprintf(
-			/* translators: %s: list of product categories. */
-			__( 'Utworzy menu „Menu główne” jak w podglądzie: Sklep (z kategoriami: %s), Serwis, Opinie, Social media, O firmie, Kontakt.', 'witryna' ),
-			$categories ? html_entity_decode( implode( ', ', $categories ), ENT_QUOTES, 'UTF-8' ) : __( 'na razie żadna kategoria nie ma produktów', 'witryna' )
-		),
-		'notes'   => array( __( 'Gdy później produkty pojawią się w kolejnych kategoriach, wróć tutaj: ten krok dopisze te kategorie do menu.', 'witryna' ) ),
+		'action'  => __( 'Utworzy menu „Menu główne” jak w podglądzie: Sklep, Serwis, Opinie, Social media, O firmie, Kontakt. „Sklep” to zwykły link do sklepu, bez rozwijanej listy kategorii.', 'witryna' ),
+		'notes'   => array(),
 		'links'   => array(
 			array(
 				'url'   => add_query_arg( 'p', '/navigation', admin_url( 'site-editor.php' ) ),
@@ -1907,27 +1669,13 @@ function witryna_setup_menu_row() {
 		$row['state']   = 'done';
 		/* translators: %s: menu name. */
 		$row['current'] = sprintf( __( 'Jest menu „%s”.', 'witryna' ), $existing->post_title );
-		$row['notes']   = array();
 		$row['links']   = witryna_setup_menu_links( $existing->ID );
-		if ( null === $completion['submenu'] ) {
-			/* translators: %s: menu name. */
-			$row['current'] = sprintf( __( 'Jest menu „%s”, ale nie ma w nim podmenu „Sklep”. Kategorie sklepu dodaj do menu w Edytorze.', 'witryna' ), $existing->post_title );
-		} elseif ( $completion['missing'] ) {
-			$missing        = html_entity_decode( implode( ', ', wp_list_pluck( $completion['missing'], 'name' ) ), ENT_QUOTES, 'UTF-8' );
+		if ( null !== $submenu ) {
 			$row['state']   = 'todo';
 			$row['checked'] = true;
-			/* translators: 1: menu name, 2: list of product categories. */
-			$row['current'] = sprintf( __( 'Jest menu „%1$s”. W podmenu „Sklep” brakuje kategorii: %2$s.', 'witryna' ), $existing->post_title, $missing );
-			/* translators: %s: list of product categories. */
-			$row['action']  = sprintf( __( 'Dopisze do podmenu „Sklep” kategorie, które mają już produkty: %s. Reszta menu zostanie bez zmian.', 'witryna' ), $missing );
-			if ( witryna_setup_plain_permalinks() ) {
-				$row['checked'] = false;
-				$row['notes'][] = __( 'Bezpośrednie odnośniki są ustawione na „Prosty”, więc ten krok nie jest zaznaczony. Najpierw wybierz „Nazwa wpisu” (Ustawienia → Bezpośrednie odnośniki), a potem uzupełnij menu – linki zapisane teraz miałyby postać ?product_cat=… zamiast zwykłych adresów kategorii.', 'witryna' );
-				$row['links'][] = array(
-					'url'   => admin_url( 'options-permalink.php' ),
-					'label' => __( 'Ustawienia → Bezpośrednie odnośniki', 'witryna' ),
-				);
-			}
+			/* translators: %s: menu name. */
+			$row['current'] = sprintf( __( 'Jest menu „%s”. „Sklep” rozwija w nim listę kategorii.', 'witryna' ), $existing->post_title );
+			$row['action']  = __( 'Zamieni „Sklep” na zwykły link do sklepu, bez rozwijanej listy (kategorie są w sklepie). Reszta menu zostanie bez zmian.', 'witryna' );
 		}
 		if ( $ref && (int) $existing->ID !== $ref ) {
 			$row['current'] .= ' ' . witryna_setup_header_ref_hint( $ref, $existing->post_title );
@@ -2036,7 +1784,14 @@ function witryna_setup_identity_row() {
 		return witryna_setup_row( $row );
 	}
 
-	$row['checked'] = ( $name_ok || witryna_setup_is_default_identity( $name ) ) && ( $desc_ok || witryna_setup_is_default_identity( $desc ) );
+	// "Klinika Trawnika" from older versions differs only in letter case: the step capitalises it.
+	$name_case = ! $name_ok && mb_strtolower( html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) ) === mb_strtolower( $options['blogname'] );
+
+	$row['checked'] = ( $name_ok || $name_case || witryna_setup_is_default_identity( $name ) ) && ( $desc_ok || witryna_setup_is_default_identity( $desc ) );
+	if ( $name_case && $row['checked'] ) {
+		/* translators: %s: site title. */
+		$row['notes'][] = sprintf( __( 'Poprawna nazwa to „%s”, wielkimi literami.', 'witryna' ), $options['blogname'] );
+	}
 	if ( ! $row['checked'] ) {
 		$row['notes'][] = __( 'Masz już własną nazwę lub opis, więc ten krok nie jest zaznaczony.', 'witryna' );
 	}
@@ -2533,7 +2288,7 @@ function witryna_store_setup_render() {
 		witryna_store_setup_print_results( $results );
 	}
 
-	echo '<p>' . esc_html__( 'To narzędzie uzupełnia sklep o to, co jest w podglądzie motywu: strony, menu, stronę główną i podstawowe dane sklepu. Niczego nie usuwa – przykładowe treści WordPressa przenosi do kosza tylko wtedy, gdy zaznaczysz ten krok. Zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące się od podglądu, więc przed kliknięciem porównaj kolumny „Co się stanie” i „Stan obecny”. Narzędzie możesz uruchomić ponownie: to, co jest gotowe, zostaje bez zmian. Gdy produkty pojawią się w nowych kategoriach, ponowne uruchomienie dopisze te kategorie do podmenu „Sklep”.', 'witryna' ) . '</p>';
+	echo '<p>' . esc_html__( 'To narzędzie uzupełnia sklep o to, co jest w podglądzie motywu: strony, menu, stronę główną i podstawowe dane sklepu. Niczego nie usuwa – przykładowe treści WordPressa przenosi do kosza tylko wtedy, gdy zaznaczysz ten krok. Zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące się od podglądu, więc przed kliknięciem porównaj kolumny „Co się stanie” i „Stan obecny”. Narzędzie możesz uruchomić ponownie: to, co jest gotowe, zostaje bez zmian.', 'witryna' ) . '</p>';
 
 	// The submit button is disabled after the first click, so a double click
 	// does not send the form twice (the handler also takes a lock).
