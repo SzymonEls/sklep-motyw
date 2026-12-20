@@ -3,16 +3,14 @@
  * Title: Product filters
  * Slug: witryna/hidden-product-filters
  * Inserter: no
- * Description: Category, price, attribute, rating and stock filters. On small screens they open in a drawer.
+ * Description: Category links (as on Allegro), price, the attributes of the open category, rating and stock filters. On small screens they open in a drawer.
  *
  * @package Witryna
  */
 
-$witryna_attribute = null;
-if ( function_exists( 'wc_get_attribute_taxonomies' ) ) {
-	$witryna_attributes = wc_get_attribute_taxonomies();
-	$witryna_attribute  = $witryna_attributes ? reset( $witryna_attributes ) : null;
-}
+// Attributes used by the products of the open category, see inc/shop-categories.php.
+// Search results keep the category checkboxes: links to categories would drop the search.
+$witryna_attributes = function_exists( 'witryna_shop_filter_attributes' ) ? witryna_shop_filter_attributes() : array();
 ?>
 <!-- wp:woocommerce/product-filters {"className":"witryna-filters"} -->
 <div class="wp-block-woocommerce-product-filters wc-block-product-filters witryna-filters"><!-- wp:heading {"className":"witryna-filters__title","fontSize":"large"} -->
@@ -33,6 +31,7 @@ if ( function_exists( 'wc_get_attribute_taxonomies' ) ) {
 <!-- /wp:woocommerce/product-filter-clear-button --></div>
 <!-- /wp:woocommerce/product-filter-active -->
 
+<?php if ( is_search() ) : ?>
 <!-- wp:woocommerce/product-filter-taxonomy {"showCounts":true} -->
 <div class="wp-block-woocommerce-product-filter-taxonomy"><!-- wp:heading {"level":3,"className":"witryna-filter-title","fontSize":"small"} -->
 <h3 class="wp-block-heading witryna-filter-title has-small-font-size"><?php esc_html_e( 'Category', 'witryna' ); ?></h3>
@@ -42,6 +41,9 @@ if ( function_exists( 'wc_get_attribute_taxonomies' ) ) {
 <div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
 <!-- /wp:woocommerce/product-filter-checkbox-list --></div>
 <!-- /wp:woocommerce/product-filter-taxonomy -->
+<?php else : ?>
+<!-- wp:witryna/shop-categories /-->
+<?php endif; ?>
 
 <!-- wp:woocommerce/product-filter-price -->
 <div class="wp-block-woocommerce-product-filter-price"><!-- wp:heading {"level":3,"className":"witryna-filter-title","fontSize":"small"} -->
@@ -52,18 +54,18 @@ if ( function_exists( 'wc_get_attribute_taxonomies' ) ) {
 <div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>
 <!-- /wp:woocommerce/product-filter-price-slider --></div>
 <!-- /wp:woocommerce/product-filter-price -->
-<?php if ( $witryna_attribute ) : ?>
+<?php foreach ( $witryna_attributes as $witryna_attribute ) : ?>
 
-<!-- wp:woocommerce/product-filter-attribute {"attributeId":<?php echo (int) $witryna_attribute->attribute_id; ?>,"showCounts":true,"displayStyle":"woocommerce/product-filter-chips"} -->
+<!-- wp:woocommerce/product-filter-attribute {"attributeId":<?php echo (int) $witryna_attribute->attribute_id; ?>,"showCounts":true,"sortOrder":"name-asc"} -->
 <div class="wp-block-woocommerce-product-filter-attribute"><!-- wp:heading {"level":3,"className":"witryna-filter-title","fontSize":"small"} -->
 <h3 class="wp-block-heading witryna-filter-title has-small-font-size"><?php echo esc_html( $witryna_attribute->attribute_label ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:woocommerce/product-filter-chips -->
-<div class="wp-block-woocommerce-product-filter-chips wc-block-product-filter-chips"></div>
-<!-- /wp:woocommerce/product-filter-chips --></div>
+<!-- wp:woocommerce/product-filter-checkbox-list -->
+<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
+<!-- /wp:woocommerce/product-filter-checkbox-list --></div>
 <!-- /wp:woocommerce/product-filter-attribute -->
-<?php endif; ?>
+<?php endforeach; ?>
 
 <!-- wp:woocommerce/product-filter-rating -->
 <div class="wp-block-woocommerce-product-filter-rating"><!-- wp:heading {"level":3,"className":"witryna-filter-title","fontSize":"small"} -->

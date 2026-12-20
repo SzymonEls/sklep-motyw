@@ -426,6 +426,14 @@ msgstr ""
 msgid "Jak weryfikujemy opinie"
 msgstr ""
 
+#: blocks/shop-categories/render.php:33
+msgid "Kategorie"
+msgstr ""
+
+#: blocks/shop-categories/render.php:36
+msgid "Wszystkie kategorie"
+msgstr ""
+
 #: inc/admin-menu.php:167
 msgid "Zamówienia"
 msgstr ""
@@ -695,783 +703,758 @@ msgstr ""
 msgid "© %1$s %2$s. All rights reserved."
 msgstr ""
 
-#: inc/store-setup.php:983
+#: inc/store-setup.php:761
 msgid "Strona główna i blog"
 msgstr ""
 
-#: inc/store-setup.php:984
+#: inc/store-setup.php:762
 msgid "Tytuły stron sklepu"
 msgstr ""
 
-#: inc/store-setup.php:985
+#: inc/store-setup.php:763
 msgid "Nazwa i opis witryny"
 msgstr ""
 
-#: inc/store-setup.php:986
+#: inc/store-setup.php:764
 msgid "Adres sklepu"
 msgstr ""
 
-#: inc/store-setup.php:987
+#: inc/store-setup.php:765
 msgid "Opinie tylko od zweryfikowanych klientów"
 msgstr ""
 
-#: inc/store-setup.php:988
+#: inc/store-setup.php:766
 msgid "Menu główne"
 msgstr ""
 
-#: inc/store-setup.php:989
+#: inc/store-setup.php:767
 msgid "Poradniki z podglądu na blogu"
 msgstr ""
 
-#: inc/store-setup.php:990
+#: inc/store-setup.php:768
 msgid "Przykładowe treści WordPressa"
 msgstr ""
 
 #. translators: %s: name of the step, e.g. Adres sklepu.
-#: inc/store-setup.php:1004
+#: inc/store-setup.php:782
 msgid "%s – pominięto, bo wtyczka WooCommerce nie jest włączona."
 msgstr ""
 
-#: inc/store-setup.php:1024 patterns/shop-categories.php:31 patterns/shop-categories.php:32 patterns/shop-categories.php:33 patterns/shop-categories.php:34
+#: inc/store-setup.php:802 patterns/shop-categories.php:31 patterns/shop-categories.php:32 patterns/shop-categories.php:33 patterns/shop-categories.php:34
 msgid "Zobacz"
 msgstr ""
 
-#: inc/store-setup.php:1029
+#: inc/store-setup.php:807
 msgid "Edytuj"
 msgstr ""
 
-#: inc/store-setup.php:1051
+#: inc/store-setup.php:829
 msgid "Nieznana strona."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:1060
+#: inc/store-setup.php:838
 msgid "Strona „%s” już istnieje."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:1064
+#: inc/store-setup.php:842
 msgid "Strona „%s” już istnieje, ale nie jest opublikowana. Opublikuj ją w edytorze."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:1071
+#: inc/store-setup.php:849
 msgid "Strona „%s” jest w koszu. Przywróć ją z kosza, zamiast tworzyć nową."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:1075 inc/store-setup.php:1613 inc/store-setup.php:1769
+#: inc/store-setup.php:853 inc/store-setup.php:1380 inc/store-setup.php:1536
 msgid "Kosz stron"
 msgstr ""
 
 #. translators: 1: page title, 2: address, e.g. /serwis/.
-#: inc/store-setup.php:1082
+#: inc/store-setup.php:860
 msgid "Nie utworzono strony „%1$s”: adres %2$s jest zajęty, np. przez plik o tej nazwie w bibliotece mediów."
 msgstr ""
 
 #. translators: 1: page title, 2: error message.
-#: inc/store-setup.php:1101
+#: inc/store-setup.php:879
 msgid "Nie udało się utworzyć strony „%1$s”: %2$s"
 msgstr ""
 
-#: inc/store-setup.php:1106
+#: inc/store-setup.php:884
 msgid "Utworzono szkic strony „Regulamin”. Wklej do niego treść regulaminu, opublikuj stronę i wybierz ją w WooCommerce → Ustawienia → Zaawansowane."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:1108
+#: inc/store-setup.php:886
 msgid "Utworzono szkic strony „%s”. Uzupełnij go i opublikuj stronę."
 msgstr ""
 
 #. translators: 1: page title, 2: address, e.g. /serwis/.
-#: inc/store-setup.php:1114
+#: inc/store-setup.php:892
 msgid "Utworzono stronę „%1$s” (%2$s)."
 msgstr ""
 
-#: inc/store-setup.php:1175
+#: inc/store-setup.php:953
 msgid "Strona główna i blog są już ustawione."
 msgstr ""
 
-#: inc/store-setup.php:1179
+#: inc/store-setup.php:957
 msgid "Nie zmieniono strony głównej: potrzebne są opublikowane strony „Strona główna” i „Blog”."
 msgstr ""
 
-#: inc/store-setup.php:1189
+#: inc/store-setup.php:967
 msgid "Stroną główną jest teraz „Strona główna”, a wpisy są na stronie „Blog”."
 msgstr ""
 
-#: inc/store-setup.php:1193
+#: inc/store-setup.php:971
 msgid "Zobacz stronę główną"
 msgstr ""
 
-#: inc/store-setup.php:1197
+#: inc/store-setup.php:975
 msgid "Zobacz blog"
 msgstr ""
 
-#: inc/store-setup.php:1242
+#: inc/store-setup.php:1020
 msgid "Nie zmieniono tytułów: brak stron WooCommerce. Utwórz je w WooCommerce → Status → Narzędzia."
 msgstr ""
 
 #. translators: %s: list of errors.
-#: inc/store-setup.php:1270
+#: inc/store-setup.php:1048
 msgid "Nie udało się zmienić tytułów: %s"
 msgstr ""
 
-#: inc/store-setup.php:1274
+#: inc/store-setup.php:1052
 msgid "Tytuły stron sklepu są już takie jak w podglądzie."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:1278
+#: inc/store-setup.php:1056
 msgid "Zmieniono tytuły stron sklepu: %s."
 msgstr ""
 
-#: inc/store-setup.php:1291
+#: inc/store-setup.php:1069
 msgid "Nieznany krok."
 msgstr ""
 
 #. translators: 1: site title, 2: tagline.
-#: inc/store-setup.php:1309
+#: inc/store-setup.php:1087
 msgid "Nazwa witryny to teraz „%1$s”, a opis „%2$s”."
 msgstr ""
 
 #. translators: 1: site title, 2: tagline.
-#: inc/store-setup.php:1310
+#: inc/store-setup.php:1088
 msgid "Nazwa i opis witryny są już takie jak w podglądzie."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1314
+#: inc/store-setup.php:1092
 msgid "Adres sklepu w WooCommerce: %s."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1315
+#: inc/store-setup.php:1093
 msgid "Adres sklepu jest już wpisany."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1318
+#: inc/store-setup.php:1096
 msgid "Opinie mogą teraz wystawiać tylko klienci, którzy kupili produkt. Ich opinie mają oznaczenie „zweryfikowany właściciel” i ocenę w gwiazdkach."
 msgstr ""
 
-#: inc/store-setup.php:1319
+#: inc/store-setup.php:1097
 msgid "Opinie są już ustawione jak w podglądzie."
 msgstr ""
 
 #. translators: 1: name of the menu chosen in the header, 2: name of the main menu.
-#: inc/store-setup.php:1367
+#: inc/store-setup.php:1145
 msgid "Nagłówek ma w Edytorze wybrane menu „%1$s”. Aby pokazać „%2$s”, otwórz Wygląd → Edytor, zaznacz w nagłówku blok Nawigacja i w jego ustawieniach wybierz menu „%2$s”."
 msgstr ""
 
-#: inc/store-setup.php:1392
+#: inc/store-setup.php:1168
 msgid "Nie utworzono menu: nie ma sklepu ani stron, do których mogłoby prowadzić."
 msgstr ""
 
 #. translators: %s: error message.
-#: inc/store-setup.php:1409
+#: inc/store-setup.php:1185
 msgid "Nie udało się utworzyć menu: %s"
 msgstr ""
 
-#: inc/store-setup.php:1415
+#: inc/store-setup.php:1191
 msgid "Sklep"
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1425
+#: inc/store-setup.php:1201
 msgid "Utworzono menu „%s”."
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1427
+#: inc/store-setup.php:1203
 msgid "Utworzono menu „%s”. Jest już widoczne w nagłówku."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:1430
+#: inc/store-setup.php:1206
 msgid "W menu pominięto strony, których nie ma lub które nie są opublikowane: %s."
 msgstr ""
 
-#: inc/store-setup.php:1433
+#: inc/store-setup.php:1209
 msgid "Bezpośrednie odnośniki są ustawione na „Prosty”, więc linki w menu zapisały się w postaci ?page_id=… Jeśli potem wybierzesz „Nazwa wpisu”, popraw w Edytorze linki w menu, zwłaszcza „Sklep”."
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1456
-msgid "Menu „%s” już istnieje, ale nie ma w nim podmenu „Sklep”. Kategorie sklepu dodaj do menu w Edytorze."
-msgstr ""
-
-#. translators: %s: menu name.
-#: inc/store-setup.php:1461
+#: inc/store-setup.php:1234
 msgid "Menu „%s” już istnieje."
 msgstr ""
 
 #. translators: %s: error message.
-#: inc/store-setup.php:1482
-msgid "Nie udało się uzupełnić menu: %s"
+#: inc/store-setup.php:1251
+msgid "Nie udało się zmienić menu: %s"
 msgstr ""
 
-#. translators: %s: list of product categories.
-#: inc/store-setup.php:1488
-msgid "Dopisano do podmenu „Sklep” kategorie: %s."
+#. translators: %s: menu name.
+#: inc/store-setup.php:1255
+msgid "W menu „%s” „Sklep” jest teraz zwykłym linkiem do sklepu, bez rozwijanej listy kategorii."
 msgstr ""
 
-#: inc/store-setup.php:1501
+#: inc/store-setup.php:1268
 msgid "Edytuj menu"
 msgstr ""
 
-#: inc/store-setup.php:1505 inc/store-setup.php:1901
+#: inc/store-setup.php:1272 inc/store-setup.php:1663
 msgid "Wygląd → Edytor → Nawigacja"
 msgstr ""
 
 #. translators: %s: post title.
-#: inc/store-setup.php:1526
+#: inc/store-setup.php:1293
 msgid "Wpis „%s” jest w koszu – możesz go przywrócić."
 msgstr ""
 
 #. translators: %s: post title.
 #. translators: %s: list of titles.
-#: inc/store-setup.php:1526 inc/store-setup.php:1609
+#: inc/store-setup.php:1293 inc/store-setup.php:1376
 msgid "Kosz wpisów"
 msgstr ""
 
 #. translators: %s: post title.
-#: inc/store-setup.php:1529
+#: inc/store-setup.php:1296
 msgid "Wpis „%s” już istnieje."
 msgstr ""
 
 #. translators: 1: post title, 2: error message.
-#: inc/store-setup.php:1556
+#: inc/store-setup.php:1323
 msgid "Nie udało się dodać wpisu „%1$s”: %2$s"
 msgstr ""
 
 #. translators: %s: post title.
-#: inc/store-setup.php:1577
+#: inc/store-setup.php:1344
 msgid "Dodano wpis „%s”."
 msgstr ""
 
-#: inc/store-setup.php:1598
+#: inc/store-setup.php:1365
 msgid "Nie ma już przykładowych treści WordPressa."
 msgstr ""
 
 #. translators: %s: list of titles.
-#: inc/store-setup.php:1605
+#: inc/store-setup.php:1372
 msgid "Przeniesiono do kosza: %s. W razie potrzeby możesz je stamtąd przywrócić."
 msgstr ""
 
-#: inc/store-setup.php:1711
+#: inc/store-setup.php:1478
 msgid "WooCommerce → Ustawienia → Zaawansowane"
 msgstr ""
 
-#: inc/store-setup.php:1725
+#: inc/store-setup.php:1492
 msgid "Stronę główną układa motyw (sekcje, kategorie, bestsellery), więc ta strona może zostać pusta."
 msgstr ""
 
-#: inc/store-setup.php:1726
+#: inc/store-setup.php:1493
 msgid "Tu pojawią się wpisy z bloga."
 msgstr ""
 
-#: inc/store-setup.php:1727
+#: inc/store-setup.php:1494
 msgid "Po opublikowaniu wybierz tę stronę w WooCommerce → Ustawienia → Zaawansowane, aby link „Regulamin” w stopce i przy zamówieniu prowadził do niej."
 msgstr ""
 
-#: inc/store-setup.php:1729
+#: inc/store-setup.php:1496
 msgid "Gotowy układ z motywu pojawi się sam. Tekst wpisany w edytorze pokaże się pod nim."
 msgstr ""
 
-#: inc/store-setup.php:1736
+#: inc/store-setup.php:1503
 msgid "Utworzy szkic strony „Regulamin” z tymczasowym tekstem. Klienci go nie zobaczą, dopóki nie wkleisz regulaminu i nie opublikujesz strony."
 msgstr ""
 
 #. translators: 1: page title, 2: address, e.g. /serwis/.
-#: inc/store-setup.php:1738
+#: inc/store-setup.php:1505
 msgid "Utworzy stronę „%1$s” pod adresem %2$s."
 msgstr ""
 
 #. translators: %s: address, e.g. /serwis/.
-#: inc/store-setup.php:1746
+#: inc/store-setup.php:1513
 msgid "Jest (%s)."
 msgstr ""
 
 #. translators: %s: post status, e.g. Szkic.
-#: inc/store-setup.php:1755
+#: inc/store-setup.php:1522
 msgid "Jest, ale nie jest opublikowana (%s). Opublikuj ją w edytorze."
 msgstr ""
 
-#: inc/store-setup.php:1758
+#: inc/store-setup.php:1525
 msgid "Wklej do niej swój regulamin, a po opublikowaniu wybierz ją w WooCommerce → Ustawienia → Zaawansowane."
 msgstr ""
 
-#: inc/store-setup.php:1765
+#: inc/store-setup.php:1532
 msgid "Jest w koszu. Przywróć ją (Strony → Kosz), zamiast tworzyć nową."
 msgstr ""
 
 #. translators: %s: address, e.g. /serwis/.
-#: inc/store-setup.php:1777
+#: inc/store-setup.php:1544
 msgid "Adres %s jest zajęty przez coś innego, np. plik o tej nazwie w bibliotece mediów. Zmień tamten adres i wróć tutaj."
 msgstr ""
 
-#: inc/store-setup.php:1781
+#: inc/store-setup.php:1548
 msgid "Brak."
 msgstr ""
 
 #. translators: 1: page title, 2: its address, 3: address the layout needs.
-#: inc/store-setup.php:1788
+#: inc/store-setup.php:1555
 msgid "Masz już stronę „%1$s” pod adresem %2$s. Gotowy układ działa tylko pod adresem %3$s – zmień adres tamtej strony na %3$s albo zaznacz ten krok, aby utworzyć nową."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:1810
+#: inc/store-setup.php:1577
 msgid "Regulamin sklepu jest już wybrany w WooCommerce: „%s”."
 msgstr ""
 
 #. translators: 1: page title, 2: its address.
-#: inc/store-setup.php:1815
+#: inc/store-setup.php:1582
 msgid "Masz już stronę „%1$s” (%2$s). Jeśli to Twój regulamin, wybierz ją w WooCommerce → Ustawienia → Zaawansowane."
 msgstr ""
 
-#: inc/store-setup.php:1822
+#: inc/store-setup.php:1589
 msgid "Masz już własną stronę główną (Ustawienia → Czytanie), więc ta strona nie jest zaznaczona."
 msgstr ""
 
-#: inc/store-setup.php:1839
+#: inc/store-setup.php:1606
 msgid "Stroną główną będzie „Strona główna” z układem motywu, a wpisy pojawią się na stronie „Blog”."
 msgstr ""
 
-#: inc/store-setup.php:1843
+#: inc/store-setup.php:1610
 msgid "Ustawienia → Czytanie"
 msgstr ""
 
-#: inc/store-setup.php:1850
+#: inc/store-setup.php:1617
 msgid "Ustawione."
 msgstr ""
 
-#: inc/store-setup.php:1856
+#: inc/store-setup.php:1623
 msgid "Strona główna pokazuje najnowsze wpisy."
 msgstr ""
 
 #. translators: 1: front page title, 2: posts page title or "brak".
-#: inc/store-setup.php:1860
+#: inc/store-setup.php:1627
 msgid "Stroną główną jest „%1$s”, strona z wpisami: %2$s."
 msgstr ""
 
 #. translators: 1: front page title, 2: posts page title or "brak".
-#: inc/store-setup.php:1862
+#: inc/store-setup.php:1629
 msgid "brak"
 msgstr ""
 
-#: inc/store-setup.php:1864
+#: inc/store-setup.php:1631
 msgid "Masz już własną stronę główną, więc ten krok nie jest zaznaczony."
 msgstr ""
 
-#: inc/store-setup.php:1868
+#: inc/store-setup.php:1635
 msgid "Wymaga stron „Strona główna” i „Blog” (w tabeli wyżej)."
 msgstr ""
 
-#. translators: %s: list of product categories.
-#: inc/store-setup.php:1894
-msgid "Utworzy menu „Menu główne” jak w podglądzie: Sklep (z kategoriami: %s), Serwis, Opinie, Social media, O firmie, Kontakt."
-msgstr ""
-
-#. translators: %s: list of product categories.
-#: inc/store-setup.php:1895
-msgid "na razie żadna kategoria nie ma produktów"
-msgstr ""
-
-#: inc/store-setup.php:1897
-msgid "Gdy później produkty pojawią się w kolejnych kategoriach, wróć tutaj: ten krok dopisze te kategorie do menu."
+#: inc/store-setup.php:1658
+msgid "Utworzy menu „Menu główne” jak w podglądzie: Sklep, Serwis, Opinie, Social media, O firmie, Kontakt. „Sklep” to zwykły link do sklepu, bez rozwijanej listy kategorii."
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1909
+#: inc/store-setup.php:1671
 msgid "Jest menu „%s”."
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1914
-msgid "Jest menu „%s”, ale nie ma w nim podmenu „Sklep”. Kategorie sklepu dodaj do menu w Edytorze."
+#: inc/store-setup.php:1677
+msgid "Jest menu „%s”. „Sklep” rozwija w nim listę kategorii."
 msgstr ""
 
-#. translators: 1: menu name, 2: list of product categories.
-#: inc/store-setup.php:1920
-msgid "Jest menu „%1$s”. W podmenu „Sklep” brakuje kategorii: %2$s."
+#: inc/store-setup.php:1678
+msgid "Zamieni „Sklep” na zwykły link do sklepu, bez rozwijanej listy (kategorie są w sklepie). Reszta menu zostanie bez zmian."
 msgstr ""
 
-#. translators: %s: list of product categories.
-#: inc/store-setup.php:1922
-msgid "Dopisze do podmenu „Sklep” kategorie, które mają już produkty: %s. Reszta menu zostanie bez zmian."
-msgstr ""
-
-#: inc/store-setup.php:1925
-msgid "Bezpośrednie odnośniki są ustawione na „Prosty”, więc ten krok nie jest zaznaczony. Najpierw wybierz „Nazwa wpisu” (Ustawienia → Bezpośrednie odnośniki), a potem uzupełnij menu – linki zapisane teraz miałyby postać ?product_cat=… zamiast zwykłych adresów kategorii."
-msgstr ""
-
-#. translators: %s: permalink structure, e.g. /%postname%/.
-#: inc/store-setup.php:1928 inc/store-setup.php:1969 inc/store-setup.php:2348
-msgid "Ustawienia → Bezpośrednie odnośniki"
-msgstr ""
-
-#: inc/store-setup.php:1939
+#: inc/store-setup.php:1687
 msgid "Nie ma menu, więc nagłówek pokazuje listę wszystkich stron."
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1942
+#: inc/store-setup.php:1690
 msgid "W nagłówku jest automatyczne menu „%s” z listą wszystkich stron."
 msgstr ""
 
 #. translators: %s: menu name.
-#: inc/store-setup.php:1945
+#: inc/store-setup.php:1693
 msgid "W nagłówku jest Twoje menu „%s”."
 msgstr ""
 
 #. translators: %s: list of menu names.
-#: inc/store-setup.php:1953
+#: inc/store-setup.php:1701
 msgid "Masz też menu: %s."
 msgstr ""
 
-#: inc/store-setup.php:1956
+#: inc/store-setup.php:1704
 msgid "Jeśli zaznaczysz ten krok, powstanie nowe menu „Menu główne”. Obecne menu zostanie bez zmian."
 msgstr ""
 
-#: inc/store-setup.php:1957
+#: inc/store-setup.php:1705
 msgid "Jeśli zaznaczysz ten krok, powstanie nowe menu „Menu główne” i to ono pojawi się w nagłówku. Obecne menu zostanie – możesz do niego wrócić w Edytorze."
 msgstr ""
 
-#: inc/store-setup.php:1966
+#: inc/store-setup.php:1714
 msgid "Bezpośrednie odnośniki są ustawione na „Prosty”, więc ten krok nie jest zaznaczony. Najpierw wybierz „Nazwa wpisu” (Ustawienia → Bezpośrednie odnośniki), a potem utwórz menu – linki zapisane teraz miałyby postać ?page_id=… i po zmianie link „Sklep” prowadziłby w złe miejsce."
 msgstr ""
 
-#: inc/store-setup.php:2010
+#. translators: %s: permalink structure, e.g. /%postname%/.
+#: inc/store-setup.php:1717 inc/store-setup.php:2096
+msgid "Ustawienia → Bezpośrednie odnośniki"
+msgstr ""
+
+#: inc/store-setup.php:1758
 msgid "(puste)"
 msgstr ""
 
 #. translators: 1: site title, 2: tagline.
-#: inc/store-setup.php:2016
+#: inc/store-setup.php:1764
 msgid "Zmieni nazwę witryny na „%1$s” i opis na „%2$s”."
 msgstr ""
 
 #. translators: 1: site title, 2: tagline.
-#: inc/store-setup.php:2019
+#: inc/store-setup.php:1767
 msgid "Nazwa: %1$s, opis: %2$s."
 msgstr ""
 
-#: inc/store-setup.php:2026
+#: inc/store-setup.php:1774
 msgid "Ustawienia → Ogólne"
 msgstr ""
 
-#: inc/store-setup.php:2041
+#: inc/store-setup.php:1789
 msgid "Masz już własną nazwę lub opis, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:2064
+#: inc/store-setup.php:1812
 msgid "Wpisze adres %s w ustawieniach WooCommerce (e-maile, wysyłka, podatki)."
 msgstr ""
 
-#: inc/store-setup.php:2069
+#: inc/store-setup.php:1817
 msgid "WooCommerce → Ustawienia → Ogólne"
 msgstr ""
 
-#: inc/store-setup.php:2088
+#: inc/store-setup.php:1836
 msgid "Brak adresu."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:2091
+#: inc/store-setup.php:1839
 msgid "Zastąpi obecny adres adresem %s (e-maile, wysyłka, podatki)."
 msgstr ""
 
-#: inc/store-setup.php:2092
+#: inc/store-setup.php:1840
 msgid "Adres jest już wpisany, więc ten krok nie jest zaznaczony."
 msgstr ""
 
-#: inc/store-setup.php:2110
+#: inc/store-setup.php:1858
 msgid "opinie"
 msgstr ""
 
-#: inc/store-setup.php:2111
+#: inc/store-setup.php:1859
 msgid "tylko od kupujących"
 msgstr ""
 
-#: inc/store-setup.php:2112
+#: inc/store-setup.php:1860
 msgid "oznaczenie „zweryfikowany właściciel”"
 msgstr ""
 
-#: inc/store-setup.php:2113
+#: inc/store-setup.php:1861
 msgid "oceny w gwiazdkach"
 msgstr ""
 
-#: inc/store-setup.php:2122
+#: inc/store-setup.php:1870
 msgid "tak"
 msgstr ""
 
-#: inc/store-setup.php:2122
+#: inc/store-setup.php:1870
 msgid "nie"
 msgstr ""
 
-#: inc/store-setup.php:2129
+#: inc/store-setup.php:1877
 msgid "Włączy opinie i oceny w gwiazdkach. Opinie wystawią tylko klienci, którzy kupili produkt, z oznaczeniem „zweryfikowany właściciel”. Strona /opinie poinformuje, że opinie są weryfikowane."
 msgstr ""
 
-#: inc/store-setup.php:2136
+#: inc/store-setup.php:1884
 msgid "WooCommerce → Ustawienia → Produkty"
 msgstr ""
 
-#: inc/store-setup.php:2142
+#: inc/store-setup.php:1890
 msgid "Opinie, oceny w gwiazdkach lub oznaczenie są u Ciebie wyłączone, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:2188
+#: inc/store-setup.php:1936
 msgid "Zmieni tytuły stron WooCommerce na: %s."
 msgstr ""
 
-#: inc/store-setup.php:2195
+#: inc/store-setup.php:1943
 msgid "Niektóre tytuły zmieniono już ręcznie, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:2204
+#: inc/store-setup.php:1952
 msgid "Brakuje stron WooCommerce: %s. Utwórz je w WooCommerce → Status → Narzędzia → Utwórz domyślne strony WooCommerce."
 msgstr ""
 
-#: inc/store-setup.php:2207
+#: inc/store-setup.php:1955
 msgid "WooCommerce → Status → Narzędzia"
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:2227
+#: inc/store-setup.php:1975
 msgid "Doda wpisy w kategorii Poradniki: %s."
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:2228
+#: inc/store-setup.php:1976
 msgid "Wpisy wspominają o usługach sklepu: przeglądzie sezonowym w serwisie w Czernicy, pomocy w doborze pilarki i montażu robotów koszących. Sprawdź, czy to zgadza się z ofertą, zanim je zostawisz."
 msgstr ""
 
-#: inc/store-setup.php:2229
+#: inc/store-setup.php:1977
 msgid "Nie ma ich jeszcze."
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:2234
+#: inc/store-setup.php:1982
 msgid "Są już: %s."
 msgstr ""
 
-#: inc/store-setup.php:2256
+#: inc/store-setup.php:2004
 msgid "Przeniesie do kosza wpis „Witaj, świecie!” i stronę „Przykładowa strona”. Można je przywrócić z kosza."
 msgstr ""
 
-#: inc/store-setup.php:2257
+#: inc/store-setup.php:2005
 msgid "Nie ma ich już."
 msgstr ""
 
 #. translators: %s: post title.
-#: inc/store-setup.php:2268
+#: inc/store-setup.php:2016
 msgid "Edytuj „%s”"
 msgstr ""
 
 #. translators: %s: list of titles.
-#: inc/store-setup.php:2272
+#: inc/store-setup.php:2020
 msgid "Są: %s."
 msgstr ""
 
-#: inc/store-setup.php:2315
+#: inc/store-setup.php:2063
 msgid "Produkty, kategorie, płatności (PayU), wysyłka i tryb „Wkrótce dostępny” nie są zmieniane."
 msgstr ""
 
-#: inc/store-setup.php:2326
+#: inc/store-setup.php:2074
 msgid "Sklep jest w trybie „Wkrótce dostępny”: klienci nie widzą stron sklepu. Wyłącz go, gdy wszystko będzie gotowe."
 msgstr ""
 
-#: inc/store-setup.php:2326
+#: inc/store-setup.php:2074
 msgid "Sklep jest w trybie „Wkrótce dostępny”: klienci widzą tylko stronę zapowiedzi. Wyłącz go, gdy wszystko będzie gotowe."
 msgstr ""
 
-#: inc/store-setup.php:2327
+#: inc/store-setup.php:2075
 msgid "Sklep jest widoczny dla wszystkich (tryb „Wkrótce dostępny” jest wyłączony)."
 msgstr ""
 
-#: inc/store-setup.php:2332
+#: inc/store-setup.php:2080
 msgid "WooCommerce → Ustawienia → Widoczność witryny"
 msgstr ""
 
-#: inc/store-setup.php:2341
+#: inc/store-setup.php:2089
 msgid "Bezpośrednie odnośniki są ustawione na „Prosty” (adresy typu ?page_id=12). Wybierz „Nazwa wpisu”, aby adresy wyglądały jak /serwis/."
 msgstr ""
 
 #. translators: %s: permalink structure, e.g. /%postname%/.
-#: inc/store-setup.php:2343
+#: inc/store-setup.php:2091
 msgid "Bezpośrednie odnośniki: %s."
 msgstr ""
 
-#: inc/store-setup.php:2357
+#: inc/store-setup.php:2105
 msgid "Nie wybrano strony z polityką prywatności."
 msgstr ""
 
-#: inc/store-setup.php:2362
+#: inc/store-setup.php:2110
 msgid "Ustawienia → Prywatność"
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2369
+#: inc/store-setup.php:2117
 msgid "Polityka prywatności („%s”) jest szkicem. Uzupełnij ją i opublikuj."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2376
+#: inc/store-setup.php:2124
 msgid "Polityka prywatności („%s”) jest opublikowana."
 msgstr ""
 
-#: inc/store-setup.php:2386
+#: inc/store-setup.php:2134
 msgid "W WooCommerce nie wybrano opublikowanej strony z regulaminem, więc link „Regulamin” w stopce nigdzie nie prowadzi. Wybierz ją, gdy regulamin będzie gotowy."
 msgstr ""
 
-#: inc/store-setup.php:2395 patterns/footer.php:60
+#: inc/store-setup.php:2143 patterns/footer.php:60
 msgid "Dostawa i płatność"
 msgstr ""
 
-#: inc/store-setup.php:2396 patterns/footer.php:62
+#: inc/store-setup.php:2144 patterns/footer.php:62
 msgid "Zwroty i reklamacje"
 msgstr ""
 
 #. translators: 1: page title, 2: address, e.g. /dostawa-i-platnosc/.
-#: inc/store-setup.php:2403
+#: inc/store-setup.php:2151
 msgid "Stopka ma link do strony „%1$s” (%2$s), której nie ma lub która nie jest opublikowana. Utwórz i opublikuj stronę pod tym adresem albo zmień stopkę w Edytorze."
 msgstr ""
 
-#: inc/store-setup.php:2408
+#: inc/store-setup.php:2156
 msgid "Dodaj stronę"
 msgstr ""
 
-#: inc/store-setup.php:2423 inc/store-setup.php:2530
+#: inc/store-setup.php:2171 inc/store-setup.php:2278
 msgid "Ustaw sklep jak w podglądzie"
 msgstr ""
 
-#: inc/store-setup.php:2424 inc/store-setup.php:2733
+#: inc/store-setup.php:2172 inc/store-setup.php:2481
 msgid "Ustaw sklep"
 msgstr ""
 
-#: inc/store-setup.php:2465
+#: inc/store-setup.php:2213
 msgid "Utworzono"
 msgstr ""
 
-#: inc/store-setup.php:2466
+#: inc/store-setup.php:2214
 msgid "Zmieniono"
 msgstr ""
 
-#: inc/store-setup.php:2467
+#: inc/store-setup.php:2215
 msgid "Bez zmian"
 msgstr ""
 
-#: inc/store-setup.php:2468
+#: inc/store-setup.php:2216
 msgid "Błąd"
 msgstr ""
 
-#: inc/store-setup.php:2473
+#: inc/store-setup.php:2221
 msgid "Zakończono, ale nie wszystko się udało:"
 msgstr ""
 
-#: inc/store-setup.php:2473
+#: inc/store-setup.php:2221
 msgid "Gotowe. Oto wynik:"
 msgstr ""
 
-#: inc/store-setup.php:2476
+#: inc/store-setup.php:2224
 msgid "Nic nie było zaznaczone, więc nic się nie zmieniło."
 msgstr ""
 
-#: inc/store-setup.php:2511
+#: inc/store-setup.php:2259
 msgid "Strony"
 msgstr ""
 
-#: inc/store-setup.php:2512
+#: inc/store-setup.php:2260
 msgid "Strona główna i menu"
 msgstr ""
 
-#: inc/store-setup.php:2513
+#: inc/store-setup.php:2261
 msgid "Dane sklepu"
 msgstr ""
 
-#: inc/store-setup.php:2514
+#: inc/store-setup.php:2262
 msgid "Opcjonalnie"
 msgstr ""
 
-#: inc/store-setup.php:2536
-msgid "To narzędzie uzupełnia sklep o to, co jest w podglądzie motywu: strony, menu, stronę główną i podstawowe dane sklepu. Niczego nie usuwa – przykładowe treści WordPressa przenosi do kosza tylko wtedy, gdy zaznaczysz ten krok. Zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące się od podglądu, więc przed kliknięciem porównaj kolumny „Co się stanie” i „Stan obecny”. Narzędzie możesz uruchomić ponownie: to, co jest gotowe, zostaje bez zmian. Gdy produkty pojawią się w nowych kategoriach, ponowne uruchomienie dopisze te kategorie do podmenu „Sklep”."
+#: inc/store-setup.php:2284
+msgid "To narzędzie uzupełnia sklep o to, co jest w podglądzie motywu: strony, menu, stronę główną i podstawowe dane sklepu. Niczego nie usuwa – przykładowe treści WordPressa przenosi do kosza tylko wtedy, gdy zaznaczysz ten krok. Zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące się od podglądu, więc przed kliknięciem porównaj kolumny „Co się stanie” i „Stan obecny”. Narzędzie możesz uruchomić ponownie: to, co jest gotowe, zostaje bez zmian."
 msgstr ""
 
-#: inc/store-setup.php:2557
+#: inc/store-setup.php:2305
 msgid "Wykonać?"
 msgstr ""
 
-#: inc/store-setup.php:2558
+#: inc/store-setup.php:2306
 msgid "Krok"
 msgstr ""
 
-#: inc/store-setup.php:2559
+#: inc/store-setup.php:2307
 msgid "Co się stanie"
 msgstr ""
 
-#: inc/store-setup.php:2560
+#: inc/store-setup.php:2308
 msgid "Stan obecny"
 msgstr ""
 
-#: inc/store-setup.php:2585
+#: inc/store-setup.php:2333
 msgid "Gotowe"
 msgstr ""
 
-#: inc/store-setup.php:2585
+#: inc/store-setup.php:2333
 msgid "Do zrobienia ręcznie"
 msgstr ""
 
-#: inc/store-setup.php:2594
+#: inc/store-setup.php:2342
 msgid "Narzędzie tego nie zmieni – zobacz obok, co możesz zrobić."
 msgstr ""
 
-#: inc/store-setup.php:2596
+#: inc/store-setup.php:2344
 msgid "Nic do zrobienia."
 msgstr ""
 
-#: inc/store-setup.php:2606
+#: inc/store-setup.php:2354
 msgid "Bez zmian – do sprawdzenia"
 msgstr ""
 
-#: inc/store-setup.php:2615
+#: inc/store-setup.php:2363
 msgid "Zastosuj zaznaczone"
 msgstr ""
 
-#: inc/store-setup.php:2617
+#: inc/store-setup.php:2365
 msgid "Narzędzie zrobiło już wszystko, co mogło. Kroki oznaczone „Do zrobienia ręcznie” wykonaj samodzielnie – podpowiedzi są w kolumnie „Stan obecny”."
 msgstr ""
 
-#: inc/store-setup.php:2619
+#: inc/store-setup.php:2367
 msgid "Wszystko jest już ustawione jak w podglądzie."
 msgstr ""
 
-#: inc/store-setup.php:2647 inc/store-setup.php:2745
+#: inc/store-setup.php:2395 inc/store-setup.php:2493
 msgid "Nie masz uprawnień do zmiany ustawień sklepu."
 msgstr ""
 
-#: inc/store-setup.php:2657
+#: inc/store-setup.php:2405
 msgid "Ustawianie sklepu już trwa (np. po podwójnym kliknięciu). Odczekaj chwilę i odśwież tę stronę."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2693
+#: inc/store-setup.php:2441
 msgid "%s (w koszu)"
 msgstr ""
 
-#: inc/store-setup.php:2700
+#: inc/store-setup.php:2448
 msgid "menu główne"
 msgstr ""
 
 #. translators: %s: list of missing pages and the menu.
-#: inc/store-setup.php:2731
+#: inc/store-setup.php:2479
 msgid "Motyw: w sklepie brakuje stron lub menu z podglądu (%s). Sprawdź i dodaj je na ekranie Ustawienia → Ustaw sklep."
 msgstr ""
 
-#: inc/store-setup.php:2735
+#: inc/store-setup.php:2483
 msgid "Nie pokazuj więcej"
 msgstr ""
 
@@ -1998,30 +1981,30 @@ msgstr ""
 
 #: patterns/hidden-product-filters.php
 msgctxt "Pattern description"
-msgid "Category, price, attribute, rating and stock filters. On small screens they open in a drawer."
+msgid "Category links (as on Allegro), price, the attributes of the open category, rating and stock filters. On small screens they open in a drawer."
 msgstr ""
 
-#: patterns/hidden-product-filters.php:19
+#: patterns/hidden-product-filters.php:17
 msgid "Filters"
 msgstr ""
 
-#: patterns/hidden-product-filters.php:30
+#: patterns/hidden-product-filters.php:28
 msgid "Clear filters"
 msgstr ""
 
-#: patterns/hidden-product-filters.php:38
+#: patterns/hidden-product-filters.php:37
 msgid "Category"
 msgstr ""
 
-#: patterns/hidden-product-filters.php:48
+#: patterns/hidden-product-filters.php:50
 msgid "Price"
 msgstr ""
 
-#: patterns/hidden-product-filters.php:70
+#: patterns/hidden-product-filters.php:72
 msgid "Rating"
 msgstr ""
 
-#: patterns/hidden-product-filters.php:80
+#: patterns/hidden-product-filters.php:82
 msgid "Availability"
 msgstr ""
 

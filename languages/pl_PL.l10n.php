@@ -83,7 +83,7 @@ return array(
 		'On sale now' => 'Teraz w promocji',
 		'Order status' => 'Status zamówienia',
 		'Orders placed on business days before 2 pm are shipped the same day.' => 'Zamówienia złożone w dni robocze do 14:00 wysyłamy tego samego dnia.',
-		'Pattern description' . "\4" . 'Category, price, attribute, rating and stock filters. On small screens they open in a drawer.' => 'Filtry kategorii, ceny, atrybutów, oceny i dostępności. Na małych ekranach otwierają się w szufladzie.',
+		'Pattern description' . "\4" . 'Category links (as on Allegro), price, the attributes of the open category, rating and stock filters. On small screens they open in a drawer.' => 'Linki do kategorii (jak na Allegro), filtry ceny, atrybutów otwartej kategorii, oceny i dostępności. Na małych ekranach otwierają się w szufladzie.',
 		'Pattern description' . "\4" . 'Dark band encouraging visitors to join the newsletter. Replace the button with the form block of your newsletter plugin.' => 'Ciemny pas zachęcający do zapisu na newsletter. Zastąp przycisk blokiem formularza z wtyczki do newslettera.',
 		'Pattern description' . "\4" . 'Dark footer with brand description, social links, store menus, contact details, legal links and payment methods.' => 'Ciemna stopka z opisem marki, linkami do mediów społecznościowych, menu sklepu, danymi kontaktowymi, linkami prawnymi i metodami płatności.',
 		'Pattern description' . "\4" . 'Delivery, returns and payment reassurance shown next to the add to cart button.' => 'Informacje o dostawie, zwrotach i płatnościach wyświetlane przy przycisku dodawania do koszyka.',

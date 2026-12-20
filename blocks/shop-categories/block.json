@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "witryna/shop-categories",
+	"title": "Kategorie sklepu",
+	"category": "woocommerce",
+	"icon": "category",
+	"description": "Lista kategorii jak na Allegro: w sklepie kategorie główne, na stronie kategorii jej podkategorie i powrót wyżej. Kliknięcie otwiera stronę kategorii.",
+	"textdomain": "witryna",
+	"attributes": {},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

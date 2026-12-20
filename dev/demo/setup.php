@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once __DIR__ . '/attributes.php';
 
 // Pages, menu, titles and the shared options come from the theme, so the
 // preview matches what Ustawienia → Ustaw sklep sets up on a live shop.
@@ -169,12 +170,10 @@ foreach ( $witryna_catalog as $witryna_i => $witryna_item ) {
 
 	$witryna_attributes = array();
 	foreach ( $witryna_item['attributes'] as $witryna_name => $witryna_value ) {
-		$witryna_attribute = new WC_Product_Attribute();
-		$witryna_attribute->set_name( $witryna_name );
-		$witryna_attribute->set_options( array( $witryna_value ) );
-		$witryna_attribute->set_visible( true );
-		$witryna_attribute->set_variation( false );
-		$witryna_attributes[] = $witryna_attribute;
+		$witryna_attribute = witryna_demo_attribute( $witryna_name, $witryna_value );
+		if ( $witryna_attribute ) {
+			$witryna_attributes[] = $witryna_attribute;
+		}
 	}
 	$witryna_product->set_attributes( $witryna_attributes );
 
@@ -219,15 +218,7 @@ if ( $witryna_privacy ) {
 }
 witryna_setup_apply_wc_titles();
 witryna_setup_apply_blog_posts();
-// The preview lists the categories in the order of the catalog (the live
-// tool sorts them by name).
-$witryna_top_cats = array();
-foreach ( $witryna_cat_ids as $witryna_key => $witryna_id ) {
-	if ( false === strpos( $witryna_key, '>' ) ) {
-		$witryna_top_cats[] = $witryna_id;
-	}
-}
-witryna_setup_apply_menu( $witryna_top_cats );
+witryna_setup_apply_menu();
 
 /* ---------------------------------------------------------------------------
  * Shipping and payments.
