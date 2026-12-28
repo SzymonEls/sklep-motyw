@@ -3,7 +3,7 @@
  * Title: Service page
  * Slug: witryna/page-service
  * Categories: witryna-pages
- * Keywords: service, repair, workshop, maintenance, stihl
+ * Keywords: service, repair, workshop, maintenance, stihl, weibang, cedrus, sunseeker
  * Block Types: core/post-content
  * Post Types: page, wp_template
  * Viewport Width: 1400
@@ -66,7 +66,7 @@ $witryna_scope = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'STIHL i sprzęt innych producentów', 'witryna' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'STIHL, Weibang, Cedrus, Sunseeker i inne marki', 'witryna' ); ?></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 

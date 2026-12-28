@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Imports STIHL products (stihl-products.json format) into a WooCommerce shop
-through the REST API.
+"""Imports products into a WooCommerce shop through the REST API: STIHL
+(stihl-products.json from stihl-catalog.py) and Cedrus, Weibang and Sunseeker
+(produkty.json from cedrus-catalog.py).
 
     python3 dev/tools/wc-import.py --site https://sklep.sze.one \\
         --keys ../wc-api.txt --products ../stihl-katalog/stihl-products.json [--limit 10] [--skus A,B]
+    python3 dev/tools/wc-import.py --site https://sklep.sze.one \\
+        --keys ../wc-api.txt --products ../cedrus-katalog/produkty.json --background --delay 10 --max-images 2
 
 The keys file holds the consumer key and secret (ck_…, cs_…), one per line.
 They are never printed or logged; keep the file outside the repository.
@@ -16,8 +19,12 @@ appended to <products dir>/import-log.jsonl and the progress is kept in
 <products dir>/import-state.json, so an interrupted import can simply be
 started again: SKUs already imported are skipped (unless --again).
 
-Prices: the STIHL list price only (regular price), never a promotional price,
-because a sale price needs the lowest price of the last 30 days (Omnibus).
+Each product gets its brand ("brand" in the file, STIHL when missing). A SKU
+that already belongs to a product of another brand is reported as an error
+and that product is left as it is.
+
+Prices: the manufacturer's list price only (regular price), never a promotional
+price, because a sale price needs the lowest price of the last 30 days (Omnibus).
 """
 
 import argparse
@@ -128,7 +135,7 @@ class Catalog:
 		self.categories = {(c['parent'], c['name']): c for c in shop.all('products/categories')}
 		self.slugs = {c['slug'] for c in self.categories.values()}
 		self.attributes = {a['name']: a['id'] for a in shop.call('GET', 'products/attributes')}
-		self.brand = None
+		self.brands = None
 
 	def category_ids(self, path):
 		ids, parent = [], 0
@@ -153,19 +160,39 @@ class Catalog:
 			self.attributes[name] = created['id']
 		return self.attributes[name]
 
-	def brand_id(self):
-		if self.brand is None:
-			try:
-				brands = self.shop.call('GET', 'products/brands?per_page=100')
-				found = next((b for b in brands if b['name'].upper() == 'STIHL'), None)
-				self.brand = found['id'] if found else self.shop.call('POST', 'products/brands', {'name': 'STIHL', 'slug': 'stihl'})['id']
-			except ShopError:
-				self.brand = 0
-		return self.brand
+	def brand_id(self, name='STIHL'):
+		"""Returns the id of the brand (created when missing), 0 when the shop has no brands."""
+		try:
+			if self.brands is None:
+				self.brands = {b['name'].upper(): b['id'] for b in self.shop.call('GET', 'products/brands?per_page=100')}
+			if name.upper() not in self.brands:
+				self.brands[name.upper()] = self.shop.call('POST', 'products/brands', {'name': name, 'slug': slugify(name)})['id']
+			return self.brands[name.upper()]
+		except ShopError:
+			self.brands = self.brands or {}
+			self.brands.setdefault(name.upper(), 0)
+			return self.brands[name.upper()]
+
+
+def brand_of(product):
+	return product.get('brand') or 'STIHL'
+
+
+def product_id(product):
+	return str(product.get('stihl_id') or product.get('source_id') or '')
 
 
 def sku_of(product):
-	return product['sku'] or 'STIHL-%s' % product['stihl_id']
+	if product['sku']:
+		return product['sku']
+	return 'STIHL-%s' % product['stihl_id'] if product.get('stihl_id') else product['source_id'].upper()
+
+
+def source_meta(product):
+	if product.get('stihl_id'):
+		return [{'key': '_klinika_stihl_url', 'value': product['url']}, {'key': '_klinika_stihl_id', 'value': product['stihl_id']}] + (
+			[{'key': '_klinika_stihl_device_number', 'value': product['device_number']}] if product.get('device_number') else [])
+	return [{'key': '_klinika_source_url', 'value': product['url']}, {'key': '_klinika_source_id', 'value': product.get('source_id', '')}]
 
 
 def payload(product, catalog, with_images=True):
@@ -183,16 +210,16 @@ def payload(product, catalog, with_images=True):
 		'sku': sku_of(product),
 		'regular_price': product['price_regular'],
 		'sale_price': '',
-		'description': product['description_html'] + '<p><a href="%s" target="_blank" rel="noopener">Strona produktu na stihl.pl</a></p>' % product['url'],
+		'description': product['description_html'] + '<p><a href="%s" target="_blank" rel="noopener">Strona produktu na %s</a></p>' % (product['url'], product.get('source') or 'stihl.pl'),
 		'short_description': product['short_description'],
 		'categories': [{'id': i} for i in catalog.category_ids(product['category'])],
 		'attributes': attributes,
 		'manage_stock': False,
 		'stock_status': 'instock',
 		# The theme marks products added in the last 30 days as new, so only
-		# products STIHL itself marks as new get today's date.
+		# products the manufacturer marks as new get today's date.
 		'date_created': (datetime.datetime.now() - datetime.timedelta(days=0 if 'NOWOŚĆ' in product.get('badges', []) else 90)).strftime('%Y-%m-%dT%H:%M:%S'),
-		'meta_data': [{'key': '_klinika_stihl_url', 'value': product['url']}, {'key': '_klinika_stihl_id', 'value': product['stihl_id']}] + ([{'key': '_klinika_stihl_device_number', 'value': product['device_number']}] if product.get('device_number') else []),
+		'meta_data': source_meta(product),
 	}
 	if product.get('variants'):
 		axis = product['variants']
@@ -200,7 +227,7 @@ def payload(product, catalog, with_images=True):
 		data.pop('regular_price')
 		data.pop('sale_price')
 		data['attributes'].append({'name': axis['attribute'], 'options': [i['option'] for i in axis['items']], 'visible': True, 'variation': True, 'position': len(attributes)})
-	brand = catalog.brand_id()
+	brand = catalog.brand_id(brand_of(product))
 	if brand:
 		data['brands'] = [{'id': brand}]
 	if with_images:
@@ -249,6 +276,9 @@ def import_main(shop, catalog, product, force_images=False):
 	existing = [p for p in existing if p.get('sku') == sku]
 	if existing:
 		target = existing[0]
+		other = [b.get('name', '') for b in target.get('brands') or [] if b.get('name', '').upper() != brand_of(product).upper()]
+		if other and len(other) == len(target.get('brands') or []):
+			raise ShopError(409, {'message': 'kod %s ma już produkt marki %s (%s), pominięty' % (sku, ', '.join(other), target.get('permalink', ''))})
 		data = payload(product, catalog, with_images=force_images or not target.get('images'))
 		return 'updated', shop.call('PUT', 'products/%d' % target['id'], data)
 	data = payload(product, catalog)
@@ -317,7 +347,7 @@ def dry_run(shop, products):
 		def attribute_id(self, name):
 			return 1 if name in GLOBAL_ATTRIBUTES else 0
 
-		def brand_id(self):
+		def brand_id(self, name='STIHL'):
 			return 1
 
 	problems = 0
@@ -341,7 +371,7 @@ def main():
 	parser.add_argument('--keys', required=True)
 	parser.add_argument('--products', required=True)
 	parser.add_argument('--limit', type=int, default=0)
-	parser.add_argument('--skus', default='', help='comma-separated SKUs or stihl_ids to import')
+	parser.add_argument('--skus', default='', help='comma-separated SKUs, stihl_ids or source_ids to import')
 	parser.add_argument('--images', action='store_true', help='re-send images for existing products')
 	parser.add_argument('--again', action='store_true', help='also update products already in import-state.json')
 	parser.add_argument('--delay', type=float, default=DELAY, help='seconds after each product and variation batch (default 8)')
@@ -367,7 +397,7 @@ def main():
 		products = json.load(handle)
 	if args.skus:
 		wanted = set(args.skus.split(','))
-		products = [p for p in products if sku_of(p) in wanted or p['stihl_id'] in wanted]
+		products = [p for p in products if sku_of(p) in wanted or product_id(p) in wanted]
 	products = [p for p in products if p.get('price_regular')]
 	if args.limit:
 		products = products[:args.limit]

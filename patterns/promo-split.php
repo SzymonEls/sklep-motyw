@@ -15,7 +15,7 @@ $witryna_services = array(
 	__( 'Ostrzenie łańcuchów i noży', 'witryna' ),
 	__( 'Naprawy silników spalinowych', 'witryna' ),
 	__( 'Diagnostyka sprzętu akumulatorowego', 'witryna' ),
-	__( 'Oryginalne części STIHL', 'witryna' ),
+	__( 'Oryginalne części STIHL, Weibang, Cedrus i Sunseeker', 'witryna' ),
 );
 
 $witryna_steps = array(

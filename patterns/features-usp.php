@@ -5,7 +5,7 @@
  * Categories: witryna-shop, featured
  * Keywords: benefits, dealer, service, pickup, advice, trust
  * Viewport Width: 1400
- * Description: Four short benefits with icons: authorised STIHL dealer, own service, in-store pickup and expert advice.
+ * Description: Four short benefits with icons: authorised dealer of STIHL, Weibang, Cedrus and Sunseeker, own service, in-store pickup and expert advice.
  *
  * @package Witryna
  */
@@ -13,8 +13,8 @@
 $witryna_benefits = array(
 	array(
 		'icon'  => 'witryna/shield',
-		'title' => __( 'Autoryzowany dealer STIHL', 'witryna' ),
-		'text'  => __( 'Oryginalny sprzęt, części i gwarancja producenta', 'witryna' ),
+		'title' => __( 'Autoryzowany dealer', 'witryna' ),
+		'text'  => __( 'STIHL, Weibang, Cedrus i Sunseeker: oryginalny sprzęt, części i gwarancja producenta', 'witryna' ),
 	),
 	array(
 		'icon'  => 'witryna/wrench',

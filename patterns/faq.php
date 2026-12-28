@@ -17,7 +17,7 @@ $witryna_faq = array(
 	),
 	array(
 		__( 'Czy serwisujecie sprzęt kupiony w innym sklepie?', 'witryna' ),
-		__( 'Tak. Serwisujemy sprzęt STIHL i wielu innych producentów. Zadzwoń z marką i modelem, a potwierdzimy, czy zajmiemy się Twoim urządzeniem.', 'witryna' ),
+		__( 'Tak. Serwisujemy sprzęt STIHL, Weibang, Cedrus i Sunseeker, a także wielu innych producentów. Zadzwoń z marką i modelem, a potwierdzimy, czy zajmiemy się Twoim urządzeniem.', 'witryna' ),
 	),
 	array(
 		__( 'Ile kosztuje naprawa?', 'witryna' ),
