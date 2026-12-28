@@ -373,7 +373,6 @@ RULES = [(re.compile(pattern, re.I), category) for pattern, category in RULES]
 # Specification rows -> the shop's global (filterable) attributes.
 SPEC_ATTRIBUTES = {
 	'Szerokość koszenia': 'Szerokość koszenia',
-	'Szerokość robocza': 'Szerokość koszenia',
 	'Waga': 'Waga',
 	'Waga netto': 'Waga',
 	'Masa': 'Waga',
@@ -393,17 +392,55 @@ def category_of(raw):
 	for pattern, category in RULES:
 		if pattern.search(text):
 			return category
+	if not source:
+		return 'Akcesoria > Pozostałe akcesoria'
 	return CATEGORIES.get(source)
 
 
+def brand_of(raw):
+	"""The brand in the page's data, else the "Producent" row, else the brand in the name."""
+	names = [raw.get('brand') or '', dict(raw.get('specs') or []).get('Producent', '')]
+	found = re.search(r'\b(Cedrus|Weibang|Sunseeker Elite|Sunseeker)\b', raw.get('name') or '', re.I)
+	names.append(found.group(1) if found else '')
+	for name in names:
+		if name.strip():
+			return BRANDS.get(name.strip().lower()), name.strip()
+	return None, ''
+
+
+def number_text(number):
+	text = ('%.2f' % number).rstrip('0').rstrip('.')
+	return text.replace('.', ',')
+
+
 def unit_value(value, unit):
-	"""'92 cm' -> '92 cm', '191,5kg' -> '191,5 kg', '586 cm3' -> '586 cm³'."""
+	"""'92 cm' -> '92 cm', '191,5kg' -> '191,5 kg', '586 cm3' -> '586 cm³',
+	'510 mm' -> '51 cm', '10"' -> '25 cm'. A range or another unit gives ''."""
 	value = value.replace('cm3', 'cm³').replace('ccm', 'cm³')
-	match = re.match(r'^\s*(\d+(?:[.,]\d+)?)\s*(cm³|cm|mm|kg|kW|KM|l)?\b', value)
+	match = re.match(r'^\s*(\d+(?:[.,]\d+)?)\s*(cm³|cm|mm|kg|"|″)?(?=\s|$|[^\w-])', value)
 	if not match:
 		return ''
-	number = match.group(1).replace('.', ',')
-	return '%s %s' % (number, match.group(2) or unit)
+	number = float(match.group(1).replace(',', '.'))
+	found = match.group(2) or unit
+	if unit == 'cm' and found == 'mm':
+		return '%s cm' % number_text(number / 10)
+	if unit == 'cm' and found in ('"', '″'):
+		return '%d cm' % round(number * 2.54)
+	if found != unit:
+		return ''
+	return '%s %s' % (number_text(number), unit)
+
+
+def power_value(value):
+	"""'4,3 kW / 3600 obr./min' -> '4,3 kW', '2200 W' -> '2,2 kW', '1,97 KM' -> '1,97 KM'."""
+	match = re.match(r'^\s*(?:maks\.?\s*)?(\d+(?:[.,]\d+)?)\s*(kW|KM|W)\b', value, re.I)
+	if not match:
+		return ''
+	number = float(match.group(1).replace(',', '.'))
+	unit = match.group(2)
+	if unit.upper() == 'W':
+		return '%s kW' % number_text(number / 1000)
+	return '%s %s' % (number_text(number), 'KM' if unit.upper() == 'KM' else 'kW')
 
 
 def attributes_of(raw, category):
@@ -426,12 +463,9 @@ def attributes_of(raw, category):
 			if value:
 				attributes[name] = value
 	for row in POWER_ROWS:
-		if row in specs:
-			match = re.match(r'^\s*(\d+(?:[.,]\d+)?)\s*(kW|KM|W)\b', specs[row])
-			if match:
-				number = match.group(1).replace('.', ',')
-				attributes['Moc'] = '%s %s' % (number, match.group(2))
-				break
+		if row in specs and power_value(specs[row]):
+			attributes['Moc'] = power_value(specs[row])
+			break
 	return attributes
 
 
@@ -473,9 +507,9 @@ def build():
 	products, left_out, unmapped = [], [], Counter()
 	seen_skus = {}
 	for raw in all_raw():
-		brand = BRANDS.get((raw.get('brand') or '').strip().lower())
+		brand, label = brand_of(raw)
 		if not brand:
-			left_out.append((raw.get('brand') or '(brak marki)', raw['name'], 'inna marka'))
+			left_out.append((label or '(brak marki)', raw['name'], 'inna marka'))
 			continue
 		raw['brand_shop'] = brand
 		price = raw.get('price') or ''
