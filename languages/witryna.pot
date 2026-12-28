@@ -1121,345 +1121,349 @@ msgid "Bezpośrednie odnośniki są ustawione na „Prosty”, więc ten krok ni
 msgstr ""
 
 #. translators: %s: permalink structure, e.g. /%postname%/.
-#: inc/store-setup.php:1717 inc/store-setup.php:2103
+#: inc/store-setup.php:1717 inc/store-setup.php:2118
 msgid "Ustawienia → Bezpośrednie odnośniki"
 msgstr ""
 
-#: inc/store-setup.php:1758
+#: inc/store-setup.php:1767
 msgid "(puste)"
 msgstr ""
 
 #. translators: 1: site title, 2: tagline.
-#: inc/store-setup.php:1764
+#: inc/store-setup.php:1773
 msgid "Zmieni nazwę witryny na „%1$s” i opis na „%2$s”."
 msgstr ""
 
 #. translators: 1: site title, 2: tagline.
-#: inc/store-setup.php:1767
+#: inc/store-setup.php:1776
 msgid "Nazwa: %1$s, opis: %2$s."
 msgstr ""
 
-#: inc/store-setup.php:1774
+#: inc/store-setup.php:1783
 msgid "Ustawienia → Ogólne"
 msgstr ""
 
 #. translators: %s: site title.
-#: inc/store-setup.php:1793
+#: inc/store-setup.php:1805
 msgid "Poprawna nazwa to „%s”, wielkimi literami."
 msgstr ""
 
-#: inc/store-setup.php:1796
+#: inc/store-setup.php:1808
+msgid "Obecny opis wymienia tylko STIHL. Nowy wymienia wszystkie marki sklepu."
+msgstr ""
+
+#: inc/store-setup.php:1811
 msgid "Masz już własną nazwę lub opis, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1819
+#: inc/store-setup.php:1834
 msgid "Wpisze adres %s w ustawieniach WooCommerce (e-maile, wysyłka, podatki)."
 msgstr ""
 
-#: inc/store-setup.php:1824
+#: inc/store-setup.php:1839
 msgid "WooCommerce → Ustawienia → Ogólne"
 msgstr ""
 
-#: inc/store-setup.php:1843
+#: inc/store-setup.php:1858
 msgid "Brak adresu."
 msgstr ""
 
 #. translators: %s: store address.
-#: inc/store-setup.php:1846
+#: inc/store-setup.php:1861
 msgid "Zastąpi obecny adres adresem %s (e-maile, wysyłka, podatki)."
 msgstr ""
 
-#: inc/store-setup.php:1847
+#: inc/store-setup.php:1862
 msgid "Adres jest już wpisany, więc ten krok nie jest zaznaczony."
 msgstr ""
 
-#: inc/store-setup.php:1865
+#: inc/store-setup.php:1880
 msgid "opinie"
 msgstr ""
 
-#: inc/store-setup.php:1866
+#: inc/store-setup.php:1881
 msgid "tylko od kupujących"
 msgstr ""
 
-#: inc/store-setup.php:1867
+#: inc/store-setup.php:1882
 msgid "oznaczenie „zweryfikowany właściciel”"
 msgstr ""
 
-#: inc/store-setup.php:1868
+#: inc/store-setup.php:1883
 msgid "oceny w gwiazdkach"
 msgstr ""
 
-#: inc/store-setup.php:1877
+#: inc/store-setup.php:1892
 msgid "tak"
 msgstr ""
 
-#: inc/store-setup.php:1877
+#: inc/store-setup.php:1892
 msgid "nie"
 msgstr ""
 
-#: inc/store-setup.php:1884
+#: inc/store-setup.php:1899
 msgid "Włączy opinie i oceny w gwiazdkach. Opinie wystawią tylko klienci, którzy kupili produkt, z oznaczeniem „zweryfikowany właściciel”. Strona /opinie poinformuje, że opinie są weryfikowane."
 msgstr ""
 
-#: inc/store-setup.php:1891
+#: inc/store-setup.php:1906
 msgid "WooCommerce → Ustawienia → Produkty"
 msgstr ""
 
-#: inc/store-setup.php:1897
+#: inc/store-setup.php:1912
 msgid "Opinie, oceny w gwiazdkach lub oznaczenie są u Ciebie wyłączone, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:1943
+#: inc/store-setup.php:1958
 msgid "Zmieni tytuły stron WooCommerce na: %s."
 msgstr ""
 
-#: inc/store-setup.php:1950
+#: inc/store-setup.php:1965
 msgid "Niektóre tytuły zmieniono już ręcznie, więc ten krok nie jest zaznaczony."
 msgstr ""
 
 #. translators: %s: list of page titles.
-#: inc/store-setup.php:1959
+#: inc/store-setup.php:1974
 msgid "Brakuje stron WooCommerce: %s. Utwórz je w WooCommerce → Status → Narzędzia → Utwórz domyślne strony WooCommerce."
 msgstr ""
 
-#: inc/store-setup.php:1962
+#: inc/store-setup.php:1977
 msgid "WooCommerce → Status → Narzędzia"
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:1982
+#: inc/store-setup.php:1997
 msgid "Doda wpisy w kategorii Poradniki: %s."
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:1983
+#: inc/store-setup.php:1998
 msgid "Wpisy wspominają o usługach sklepu: przeglądzie sezonowym w serwisie w Czernicy, pomocy w doborze pilarki i montażu robotów koszących. Sprawdź, czy to zgadza się z ofertą, zanim je zostawisz."
 msgstr ""
 
-#: inc/store-setup.php:1984
+#: inc/store-setup.php:1999
 msgid "Nie ma ich jeszcze."
 msgstr ""
 
 #. translators: %s: list of post titles.
-#: inc/store-setup.php:1989
+#: inc/store-setup.php:2004
 msgid "Są już: %s."
 msgstr ""
 
-#: inc/store-setup.php:2011
+#: inc/store-setup.php:2026
 msgid "Przeniesie do kosza wpis „Witaj, świecie!” i stronę „Przykładowa strona”. Można je przywrócić z kosza."
 msgstr ""
 
-#: inc/store-setup.php:2012
+#: inc/store-setup.php:2027
 msgid "Nie ma ich już."
 msgstr ""
 
 #. translators: %s: post title.
-#: inc/store-setup.php:2023
+#: inc/store-setup.php:2038
 msgid "Edytuj „%s”"
 msgstr ""
 
 #. translators: %s: list of titles.
-#: inc/store-setup.php:2027
+#: inc/store-setup.php:2042
 msgid "Są: %s."
 msgstr ""
 
-#: inc/store-setup.php:2070
+#: inc/store-setup.php:2085
 msgid "Produkty, kategorie, płatności (PayU), wysyłka i tryb „Wkrótce dostępny” nie są zmieniane."
 msgstr ""
 
-#: inc/store-setup.php:2081
+#: inc/store-setup.php:2096
 msgid "Sklep jest w trybie „Wkrótce dostępny”: klienci nie widzą stron sklepu. Wyłącz go, gdy wszystko będzie gotowe."
 msgstr ""
 
-#: inc/store-setup.php:2081
+#: inc/store-setup.php:2096
 msgid "Sklep jest w trybie „Wkrótce dostępny”: klienci widzą tylko stronę zapowiedzi. Wyłącz go, gdy wszystko będzie gotowe."
 msgstr ""
 
-#: inc/store-setup.php:2082
+#: inc/store-setup.php:2097
 msgid "Sklep jest widoczny dla wszystkich (tryb „Wkrótce dostępny” jest wyłączony)."
 msgstr ""
 
-#: inc/store-setup.php:2087
+#: inc/store-setup.php:2102
 msgid "WooCommerce → Ustawienia → Widoczność witryny"
 msgstr ""
 
-#: inc/store-setup.php:2096
+#: inc/store-setup.php:2111
 msgid "Bezpośrednie odnośniki są ustawione na „Prosty” (adresy typu ?page_id=12). Wybierz „Nazwa wpisu”, aby adresy wyglądały jak /serwis/."
 msgstr ""
 
 #. translators: %s: permalink structure, e.g. /%postname%/.
-#: inc/store-setup.php:2098
+#: inc/store-setup.php:2113
 msgid "Bezpośrednie odnośniki: %s."
 msgstr ""
 
-#: inc/store-setup.php:2112
+#: inc/store-setup.php:2127
 msgid "Nie wybrano strony z polityką prywatności."
 msgstr ""
 
-#: inc/store-setup.php:2117
+#: inc/store-setup.php:2132
 msgid "Ustawienia → Prywatność"
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2124
+#: inc/store-setup.php:2139
 msgid "Polityka prywatności („%s”) jest szkicem. Uzupełnij ją i opublikuj."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2131
+#: inc/store-setup.php:2146
 msgid "Polityka prywatności („%s”) jest opublikowana."
 msgstr ""
 
-#: inc/store-setup.php:2141
+#: inc/store-setup.php:2156
 msgid "W WooCommerce nie wybrano opublikowanej strony z regulaminem, więc link „Regulamin” w stopce nigdzie nie prowadzi. Wybierz ją, gdy regulamin będzie gotowy."
 msgstr ""
 
-#: inc/store-setup.php:2150 patterns/footer.php:60
+#: inc/store-setup.php:2165 patterns/footer.php:60
 msgid "Dostawa i płatność"
 msgstr ""
 
-#: inc/store-setup.php:2151 patterns/footer.php:62
+#: inc/store-setup.php:2166 patterns/footer.php:62
 msgid "Zwroty i reklamacje"
 msgstr ""
 
 #. translators: 1: page title, 2: address, e.g. /dostawa-i-platnosc/.
-#: inc/store-setup.php:2158
+#: inc/store-setup.php:2173
 msgid "Stopka ma link do strony „%1$s” (%2$s), której nie ma lub która nie jest opublikowana. Utwórz i opublikuj stronę pod tym adresem albo zmień stopkę w Edytorze."
 msgstr ""
 
-#: inc/store-setup.php:2163
+#: inc/store-setup.php:2178
 msgid "Dodaj stronę"
 msgstr ""
 
-#: inc/store-setup.php:2178 inc/store-setup.php:2285
+#: inc/store-setup.php:2193 inc/store-setup.php:2300
 msgid "Ustaw sklep jak w podglądzie"
 msgstr ""
 
-#: inc/store-setup.php:2179 inc/store-setup.php:2488
+#: inc/store-setup.php:2194 inc/store-setup.php:2503
 msgid "Ustaw sklep"
 msgstr ""
 
-#: inc/store-setup.php:2220
+#: inc/store-setup.php:2235
 msgid "Utworzono"
 msgstr ""
 
-#: inc/store-setup.php:2221
+#: inc/store-setup.php:2236
 msgid "Zmieniono"
 msgstr ""
 
-#: inc/store-setup.php:2222
+#: inc/store-setup.php:2237
 msgid "Bez zmian"
 msgstr ""
 
-#: inc/store-setup.php:2223
+#: inc/store-setup.php:2238
 msgid "Błąd"
 msgstr ""
 
-#: inc/store-setup.php:2228
+#: inc/store-setup.php:2243
 msgid "Zakończono, ale nie wszystko się udało:"
 msgstr ""
 
-#: inc/store-setup.php:2228
+#: inc/store-setup.php:2243
 msgid "Gotowe. Oto wynik:"
 msgstr ""
 
-#: inc/store-setup.php:2231
+#: inc/store-setup.php:2246
 msgid "Nic nie było zaznaczone, więc nic się nie zmieniło."
 msgstr ""
 
-#: inc/store-setup.php:2266
+#: inc/store-setup.php:2281
 msgid "Strony"
 msgstr ""
 
-#: inc/store-setup.php:2267
+#: inc/store-setup.php:2282
 msgid "Strona główna i menu"
 msgstr ""
 
-#: inc/store-setup.php:2268
+#: inc/store-setup.php:2283
 msgid "Dane sklepu"
 msgstr ""
 
-#: inc/store-setup.php:2269
+#: inc/store-setup.php:2284
 msgid "Opcjonalnie"
 msgstr ""
 
-#: inc/store-setup.php:2291
+#: inc/store-setup.php:2306
 msgid "To narzędzie uzupełnia sklep o to, co jest w podglądzie motywu: strony, menu, stronę główną i podstawowe dane sklepu. Niczego nie usuwa – przykładowe treści WordPressa przenosi do kosza tylko wtedy, gdy zaznaczysz ten krok. Zaznaczone są kroki, które dodają brakujące rzeczy albo zmieniają ustawienia różniące się od podglądu, więc przed kliknięciem porównaj kolumny „Co się stanie” i „Stan obecny”. Narzędzie możesz uruchomić ponownie: to, co jest gotowe, zostaje bez zmian."
 msgstr ""
 
-#: inc/store-setup.php:2312
+#: inc/store-setup.php:2327
 msgid "Wykonać?"
 msgstr ""
 
-#: inc/store-setup.php:2313
+#: inc/store-setup.php:2328
 msgid "Krok"
 msgstr ""
 
-#: inc/store-setup.php:2314
+#: inc/store-setup.php:2329
 msgid "Co się stanie"
 msgstr ""
 
-#: inc/store-setup.php:2315
+#: inc/store-setup.php:2330
 msgid "Stan obecny"
 msgstr ""
 
-#: inc/store-setup.php:2340
+#: inc/store-setup.php:2355
 msgid "Gotowe"
 msgstr ""
 
-#: inc/store-setup.php:2340
+#: inc/store-setup.php:2355
 msgid "Do zrobienia ręcznie"
 msgstr ""
 
-#: inc/store-setup.php:2349
+#: inc/store-setup.php:2364
 msgid "Narzędzie tego nie zmieni – zobacz obok, co możesz zrobić."
 msgstr ""
 
-#: inc/store-setup.php:2351
+#: inc/store-setup.php:2366
 msgid "Nic do zrobienia."
 msgstr ""
 
-#: inc/store-setup.php:2361
+#: inc/store-setup.php:2376
 msgid "Bez zmian – do sprawdzenia"
 msgstr ""
 
-#: inc/store-setup.php:2370
+#: inc/store-setup.php:2385
 msgid "Zastosuj zaznaczone"
 msgstr ""
 
-#: inc/store-setup.php:2372
+#: inc/store-setup.php:2387
 msgid "Narzędzie zrobiło już wszystko, co mogło. Kroki oznaczone „Do zrobienia ręcznie” wykonaj samodzielnie – podpowiedzi są w kolumnie „Stan obecny”."
 msgstr ""
 
-#: inc/store-setup.php:2374
+#: inc/store-setup.php:2389
 msgid "Wszystko jest już ustawione jak w podglądzie."
 msgstr ""
 
-#: inc/store-setup.php:2402 inc/store-setup.php:2500
+#: inc/store-setup.php:2417 inc/store-setup.php:2515
 msgid "Nie masz uprawnień do zmiany ustawień sklepu."
 msgstr ""
 
-#: inc/store-setup.php:2412
+#: inc/store-setup.php:2427
 msgid "Ustawianie sklepu już trwa (np. po podwójnym kliknięciu). Odczekaj chwilę i odśwież tę stronę."
 msgstr ""
 
 #. translators: %s: page title.
-#: inc/store-setup.php:2448
+#: inc/store-setup.php:2463
 msgid "%s (w koszu)"
 msgstr ""
 
-#: inc/store-setup.php:2455
+#: inc/store-setup.php:2470
 msgid "menu główne"
 msgstr ""
 
 #. translators: %s: list of missing pages and the menu.
-#: inc/store-setup.php:2486
+#: inc/store-setup.php:2501
 msgid "Motyw: w sklepie brakuje stron lub menu z podglądu (%s). Sprawdź i dodaj je na ekranie Ustawienia → Ustaw sklep."
 msgstr ""
 
-#: inc/store-setup.php:2490
+#: inc/store-setup.php:2505
 msgid "Nie pokazuj więcej"
 msgstr ""
 
@@ -1468,11 +1472,11 @@ msgstr ""
 msgid "−%d%%"
 msgstr ""
 
-#: inc/woocommerce.php:153
+#: inc/woocommerce.php:155
 msgid "Sold out"
 msgstr ""
 
-#: inc/woocommerce.php:164
+#: inc/woocommerce.php:166
 msgid "New"
 msgstr ""
 
@@ -1487,7 +1491,11 @@ msgid "Short introduction of the store with three key facts and cards for home g
 msgstr ""
 
 #: patterns/brand-story.php:14
-msgid "autoryzowany dealer"
+msgid "4 marki"
+msgstr ""
+
+#: patterns/brand-story.php:14
+msgid "autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker"
 msgstr ""
 
 #: patterns/brand-story.php:15
@@ -1579,7 +1587,7 @@ msgid "Czy serwisujecie sprzęt kupiony w innym sklepie?"
 msgstr ""
 
 #: patterns/faq.php:20
-msgid "Tak. Serwisujemy sprzęt STIHL i wielu innych producentów. Zadzwoń z marką i modelem, a potwierdzimy, czy zajmiemy się Twoim urządzeniem."
+msgid "Tak. Serwisujemy sprzęt STIHL, Weibang, Cedrus i Sunseeker, a także wielu innych producentów. Zadzwoń z marką i modelem, a potwierdzimy, czy zajmiemy się Twoim urządzeniem."
 msgstr ""
 
 #: patterns/faq.php:23
@@ -1637,15 +1645,15 @@ msgstr ""
 
 #: patterns/features-usp.php
 msgctxt "Pattern description"
-msgid "Four short benefits with icons: authorised STIHL dealer, own service, in-store pickup and expert advice."
+msgid "Four short benefits with icons: authorised dealer of STIHL, Weibang, Cedrus and Sunseeker, own service, in-store pickup and expert advice."
 msgstr ""
 
-#: patterns/features-usp.php:16 patterns/header.php:17
-msgid "Autoryzowany dealer STIHL"
+#: patterns/features-usp.php:16
+msgid "Autoryzowany dealer"
 msgstr ""
 
 #: patterns/features-usp.php:17
-msgid "Oryginalny sprzęt, części i gwarancja producenta"
+msgid "STIHL, Weibang, Cedrus i Sunseeker: oryginalny sprzęt, części i gwarancja producenta"
 msgstr ""
 
 #: patterns/features-usp.php:21
@@ -1683,7 +1691,7 @@ msgid "Dark footer with brand description, social links, store menus, contact de
 msgstr ""
 
 #: patterns/footer.php:24
-msgid "Autoryzowany dealer STIHL w Czernicy pod Wrocławiem. Sprzedaż, doradztwo i serwis sprzętu ogrodowego i leśnego."
+msgid "Autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker w Czernicy pod Wrocławiem. Sprzedaż, doradztwo i serwis sprzętu ogrodowego i leśnego."
 msgstr ""
 
 #: patterns/footer.php:34
@@ -1749,7 +1757,7 @@ msgid "Zobacz sprzęt w akcji"
 msgstr ""
 
 #: patterns/gallery-social.php:27
-msgid "Na TikToku pokazujemy nowości STIHL, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik."
+msgid "Na TikToku pokazujemy nowości w sklepie, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik."
 msgstr ""
 
 #. translators: %s: TikTok account name.
@@ -1764,7 +1772,11 @@ msgstr ""
 
 #: patterns/header.php
 msgctxt "Pattern description"
-msgid "Top bar with store details (STIHL dealer, address, hours, phone, TikTok), logo, main menu, product search, customer account and mini cart."
+msgid "Top bar with store details (authorised dealer of STIHL, Weibang, Cedrus and Sunseeker, address, hours, phone, TikTok), logo, main menu, product search, customer account and mini cart."
+msgstr ""
+
+#: patterns/header.php:17
+msgid "Autoryzowany dealer STIHL · Weibang · Cedrus · Sunseeker"
 msgstr ""
 
 #. translators: %s: phone number.
@@ -1847,7 +1859,7 @@ msgid "Części i eksploatacja"
 msgstr ""
 
 #: patterns/hero-split.php:27
-msgid "Autoryzowany dealer STIHL · Czernica k. Wrocławia"
+msgid "Autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker · Czernica k. Wrocławia"
 msgstr ""
 
 #: patterns/hero-split.php:31
@@ -1855,7 +1867,7 @@ msgid "Sprzęt ogrodowy ze sklepu, który go też naprawi"
 msgstr ""
 
 #: patterns/hero-split.php:35
-msgid "Kosiarki, pilarki, kosy i roboty koszące STIHL. Doradzimy, sprzedamy i zadbamy o serwis, żeby Twój sprzęt działał przez lata."
+msgid "Kosiarki, traktorki, pilarki, kosy i roboty koszące STIHL, Weibang, Cedrus i Sunseeker. Doradzimy, sprzedamy i zadbamy o serwis, żeby Twój sprzęt działał przez lata."
 msgstr ""
 
 #: patterns/hero-split.php:40
@@ -2118,7 +2130,7 @@ msgid "Sklep i serwis sprzętu ogrodowego w Czernicy"
 msgstr ""
 
 #: patterns/page-about.php:27
-msgid "Jesteśmy autoryzowanym dealerem marki STIHL, a w ofercie mamy też sprzęt innych sprawdzonych producentów. Wiemy, jak ważny jest sprawny sprzęt, gdy trzeba zadbać o trawnik, żywopłot czy drewno na zimę."
+msgid "Jesteśmy autoryzowanym dealerem marek STIHL, Weibang, Cedrus i Sunseeker. Wiemy, jak ważny jest sprawny sprzęt, gdy trzeba zadbać o trawnik, żywopłot czy drewno na zimę."
 msgstr ""
 
 #: patterns/page-contact.php
@@ -2271,7 +2283,7 @@ msgid "Co serwisujemy"
 msgstr ""
 
 #: patterns/page-service.php:69
-msgid "STIHL i sprzęt innych producentów"
+msgid "STIHL, Weibang, Cedrus, Sunseeker i inne marki"
 msgstr ""
 
 #: patterns/page-service.php:96
@@ -2346,7 +2358,7 @@ msgid "Zobacz nas na TikToku"
 msgstr ""
 
 #: patterns/page-social.php:28
-msgid "Pokazujemy sprzęt w akcji: nowości STIHL, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik. Zajrzyj, zanim przyjedziesz do sklepu."
+msgid "Pokazujemy sprzęt w akcji: nowości w sklepie, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik. Zajrzyj, zanim przyjedziesz do sklepu."
 msgstr ""
 
 #: patterns/page-social.php:49
@@ -2394,7 +2406,7 @@ msgid "Przeglądy sezonowe kosiarek, pilarek i kos"
 msgstr ""
 
 #: patterns/promo-split.php:18
-msgid "Oryginalne części STIHL"
+msgid "Oryginalne części STIHL, Weibang, Cedrus i Sunseeker"
 msgstr ""
 
 #: patterns/promo-split.php:36

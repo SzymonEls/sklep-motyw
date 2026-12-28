@@ -3,7 +3,7 @@
  * Title: About us page
  * Slug: witryna/page-about
  * Categories: witryna-pages, about
- * Keywords: about, company, story, values, team, stihl
+ * Keywords: about, company, story, values, team, stihl, weibang, cedrus, sunseeker
  * Block Types: core/post-content
  * Post Types: page, wp_template
  * Viewport Width: 1400
@@ -24,7 +24,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"witryna-soft","fontSize":"large"} -->
-<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Jesteśmy autoryzowanym dealerem marki STIHL, a w ofercie mamy też sprzęt innych sprawdzonych producentów. Wiemy, jak ważny jest sprawny sprzęt, gdy trzeba zadbać o trawnik, żywopłot czy drewno na zimę.', 'witryna' ); ?></p>
+<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Jesteśmy autoryzowanym dealerem marek STIHL, Weibang, Cedrus i Sunseeker. Wiemy, jak ważny jest sprawny sprzęt, gdy trzeba zadbać o trawnik, żywopłot czy drewno na zimę.', 'witryna' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

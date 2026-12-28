@@ -25,7 +25,7 @@ $witryna_info = witryna_store_info();
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"witryna-soft","fontSize":"large"} -->
-<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Pokazujemy sprzęt w akcji: nowości STIHL, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik. Zajrzyj, zanim przyjedziesz do sklepu.', 'witryna' ); ?></p>
+<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Pokazujemy sprzęt w akcji: nowości w sklepie, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik. Zajrzyj, zanim przyjedziesz do sklepu.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

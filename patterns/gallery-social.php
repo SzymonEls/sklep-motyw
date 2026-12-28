@@ -24,7 +24,7 @@ $witryna_tiktok = witryna_store_info( 'tiktok' );
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"witryna-soft"} -->
-<p class="witryna-soft"><?php esc_html_e( 'Na TikToku pokazujemy nowości STIHL, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik.', 'witryna' ); ?></p>
+<p class="witryna-soft"><?php esc_html_e( 'Na TikToku pokazujemy nowości w sklepie, kulisy serwisu, naprawy krok po kroku i szybkie porady, jak dbać o kosiarkę, pilarkę i trawnik.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

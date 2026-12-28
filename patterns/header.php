@@ -4,7 +4,7 @@
  * Slug: witryna/header
  * Categories: header
  * Block Types: core/template-part/header
- * Description: Top bar with store details (STIHL dealer, address, hours, phone, TikTok), logo, main menu, product search, customer account and mini cart.
+ * Description: Top bar with store details (authorised dealer of STIHL, Weibang, Cedrus and Sunseeker, address, hours, phone, TikTok), logo, main menu, product search, customer account and mini cart.
  *
  * @package Witryna
  */
@@ -14,7 +14,7 @@
 <div class="wp-block-group witryna-topbar is-style-section-dark has-x-small-font-size" style="padding-top:0.55rem;padding-bottom:0.55rem"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"witryna-topbar__badge"} -->
-<p class="witryna-topbar__badge"><?php esc_html_e( 'Autoryzowany dealer STIHL', 'witryna' ); ?></p>
+<p class="witryna-topbar__badge"><?php esc_html_e( 'Autoryzowany dealer STIHL · Weibang · Cedrus · Sunseeker', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} -->

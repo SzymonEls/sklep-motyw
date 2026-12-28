@@ -81,7 +81,7 @@ function witryna_setup_site_options() {
 	return array(
 		'identity' => array(
 			'blogname'        => 'KLINIKA TRAWNIKA',
-			'blogdescription' => 'Autoryzowany dealer STIHL – sklep i serwis',
+			'blogdescription' => 'Autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker – sklep i serwis',
 		),
 		'address'  => array(
 			'woocommerce_store_address'   => 'ul. Miła 1',
@@ -147,7 +147,7 @@ function witryna_setup_blog_posts() {
 			'category'    => 'Poradniki',
 			'product_cat' => 'Roboty koszące',
 			'excerpt'     => 'Sprawdź, czy Twój ogród nadaje się dla robota koszącego i jak dobrać model do powierzchni trawnika.',
-			'content'     => '<!-- wp:paragraph --><p>Robot koszący kosi codziennie po trochu, więc trawnik jest gęsty i zawsze równo przycięty, a Ty nie musisz o tym myśleć.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Powierzchnia i nachylenie</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Każdy model iMOW ma podaną maksymalną powierzchnię trawnika i nachylenie terenu. Wybierz model z zapasem, jeśli ogród ma dużo zakamarków albo wąskich przejść.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Przygotowanie ogrodu</h2><!-- /wp:heading --><!-- wp:list --><ul class="wp-block-list"><li>Zaplanuj miejsce na stację dokującą z dostępem do prądu.</li><li>Usuń z trawnika kamienie, gałęzie i zabawki.</li><li>Zastanów się, gdzie robot ma nie wjeżdżać: rabaty, oczko wodne, warzywnik.</li></ul><!-- /wp:list --><!-- wp:paragraph --><p>Pomagamy dobrać robota do ogrodu i zajmujemy się jego montażem.</p><!-- /wp:paragraph -->',
+			'content'     => '<!-- wp:paragraph --><p>Robot koszący kosi codziennie po trochu, więc trawnik jest gęsty i zawsze równo przycięty, a Ty nie musisz o tym myśleć.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Powierzchnia i nachylenie</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Każdy robot ma podaną maksymalną powierzchnię trawnika i nachylenie terenu. Wybierz model z zapasem, jeśli ogród ma dużo zakamarków albo wąskich przejść.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Przygotowanie ogrodu</h2><!-- /wp:heading --><!-- wp:list --><ul class="wp-block-list"><li>Zaplanuj miejsce na stację dokującą z dostępem do prądu.</li><li>Usuń z trawnika kamienie, gałęzie i zabawki.</li><li>Zastanów się, gdzie robot ma nie wjeżdżać: rabaty, oczko wodne, warzywnik.</li></ul><!-- /wp:list --><!-- wp:paragraph --><p>Pomagamy dobrać robota do ogrodu i zajmujemy się jego montażem.</p><!-- /wp:paragraph -->',
 		),
 	);
 }
@@ -1747,6 +1747,15 @@ function witryna_setup_is_default_identity( $value ) {
 }
 
 /**
+ * Returns the taglines set by older versions of the theme.
+ *
+ * @return string[]
+ */
+function witryna_setup_old_taglines() {
+	return array( 'Autoryzowany dealer STIHL – sklep i serwis' );
+}
+
+/**
  * Returns the row of the site title and tagline.
  *
  * @return array
@@ -1787,10 +1796,16 @@ function witryna_setup_identity_row() {
 	// "Klinika Trawnika" from older versions differs only in letter case: the step capitalises it.
 	$name_case = ! $name_ok && mb_strtolower( html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) ) === mb_strtolower( $options['blogname'] );
 
-	$row['checked'] = ( $name_ok || $name_case || witryna_setup_is_default_identity( $name ) ) && ( $desc_ok || witryna_setup_is_default_identity( $desc ) );
+	// The tagline of older versions names STIHL only: the step replaces it with the one naming all brands.
+	$desc_old = ! $desc_ok && in_array( trim( html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ) ), witryna_setup_old_taglines(), true );
+
+	$row['checked'] = ( $name_ok || $name_case || witryna_setup_is_default_identity( $name ) ) && ( $desc_ok || $desc_old || witryna_setup_is_default_identity( $desc ) );
 	if ( $name_case && $row['checked'] ) {
 		/* translators: %s: site title. */
 		$row['notes'][] = sprintf( __( 'Poprawna nazwa to „%s”, wielkimi literami.', 'witryna' ), $options['blogname'] );
+	}
+	if ( $desc_old && $row['checked'] ) {
+		$row['notes'][] = __( 'Obecny opis wymienia tylko STIHL. Nowy wymienia wszystkie marki sklepu.', 'witryna' );
 	}
 	if ( ! $row['checked'] ) {
 		$row['notes'][] = __( 'Masz już własną nazwę lub opis, więc ten krok nie jest zaznaczony.', 'witryna' );

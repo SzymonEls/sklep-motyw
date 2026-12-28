@@ -21,7 +21,7 @@ $witryna_info    = witryna_store_info();
 <div class="wp-block-column" style="flex-basis:34%"><!-- wp:site-title {"level":0,"fontSize":"xx-large"} /-->
 
 <!-- wp:paragraph {"className":"witryna-soft","style":{"typography":{"lineHeight":"1.6"}},"fontSize":"small"} -->
-<p class="witryna-soft has-small-font-size" style="line-height:1.6"><?php esc_html_e( 'Autoryzowany dealer STIHL w Czernicy pod Wrocławiem. Sprzedaż, doradztwo i serwis sprzętu ogrodowego i leśnego.', 'witryna' ); ?></p>
+<p class="witryna-soft has-small-font-size" style="line-height:1.6"><?php esc_html_e( 'Autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker w Czernicy pod Wrocławiem. Sprzedaż, doradztwo i serwis sprzętu ogrodowego i leśnego.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:social-links {"className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|30"}}}} -->

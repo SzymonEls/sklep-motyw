@@ -3,7 +3,7 @@
  * Title: Hero with quick category links
  * Slug: witryna/hero-split
  * Categories: banner, featured
- * Keywords: hero, intro, banner, stihl, service
+ * Keywords: hero, intro, banner, stihl, weibang, cedrus, sunseeker, service
  * Viewport Width: 1400
  * Description: Dark hero with headline, shop and service buttons, store details and a panel of quick links to the main equipment categories.
  *
@@ -24,7 +24,7 @@ $witryna_quick = array(
 <div class="wp-block-group alignfull witryna-hero witryna-hero--tools is-style-section-dark" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"58%","className":"witryna-hero__content","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 <div class="wp-block-column is-vertically-aligned-center witryna-hero__content" style="flex-basis:58%"><!-- wp:paragraph {"className":"is-style-eyebrow witryna-hero__eyebrow"} -->
-<p class="is-style-eyebrow witryna-hero__eyebrow"><?php esc_html_e( 'Autoryzowany dealer STIHL · Czernica k. Wrocławia', 'witryna' ); ?></p>
+<p class="is-style-eyebrow witryna-hero__eyebrow"><?php esc_html_e( 'Autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker · Czernica k. Wrocławia', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"fontSize":"display"} -->
@@ -32,7 +32,7 @@ $witryna_quick = array(
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"witryna-soft","fontSize":"large"} -->
-<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Kosiarki, pilarki, kosy i roboty koszące STIHL. Doradzimy, sprzedamy i zadbamy o serwis, żeby Twój sprzęt działał przez lata.', 'witryna' ); ?></p>
+<p class="witryna-soft has-large-font-size"><?php esc_html_e( 'Kosiarki, traktorki, pilarki, kosy i roboty koszące STIHL, Weibang, Cedrus i Sunseeker. Doradzimy, sprzedamy i zadbamy o serwis, żeby Twój sprzęt działał przez lata.', 'witryna' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}}} -->

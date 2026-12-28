@@ -3,7 +3,7 @@
  * Title: About the store
  * Slug: witryna/brand-story
  * Categories: about, featured
- * Keywords: about, story, brand, stihl, dealer
+ * Keywords: about, story, brand, stihl, weibang, cedrus, sunseeker, dealer
  * Viewport Width: 1400
  * Description: Short introduction of the store with three key facts and cards for home gardeners and business customers.
  *
@@ -11,7 +11,7 @@
  */
 
 $witryna_stats = array(
-	array( 'STIHL', __( 'autoryzowany dealer', 'witryna' ) ),
+	array( __( '4 marki', 'witryna' ), __( 'autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker', 'witryna' ) ),
 	array( '2 w 1', __( 'sklep i serwis w jednym miejscu', 'witryna' ) ),
 	array( 'Czernica', __( 'kilka minut od Wrocławia', 'witryna' ) ),
 );

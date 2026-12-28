@@ -8,7 +8,7 @@ więc można go instalować bezpośrednio z GitHuba.
 
 ## KLINIKA TRAWNIKA
 
-Od wersji 1.2.0 motyw jest dopasowany do sklepu KLINIKA TRAWNIKA (dealer STIHL, Czernica):
+Od wersji 1.2.0 motyw jest dopasowany do sklepu KLINIKA TRAWNIKA (autoryzowany dealer STIHL, Weibang, Cedrus i Sunseeker, Czernica):
 grafitowo-pomarańczowa paleta, ostrzejsze rogi, pasek z adresem, godzinami, telefonem i TikTokiem.
 
 - **Dane sklepu** (telefon, e-mail, adres, NIP, godziny, TikTok, link do opinii Google) są w jednym
